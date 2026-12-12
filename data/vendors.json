@@ -1,0 +1,608 @@
+[
+  {
+    "id": "V01",
+    "name": "Bharat Freightways Pvt Ltd",
+    "prefix": "BFW",
+    "city": "Pune",
+    "gstin": "27AAACB7712K1ZP",
+    "fuel_cap_pct": 8.0,
+    "late_penalty_pct_per_day": 2.0,
+    "late_penalty_cap_pct": 10.0,
+    "detention_free_hours": 8,
+    "detention_rate_per_hour": 450,
+    "payment_days": 30,
+    "gst_pct": 18.0,
+    "contract_id": "CT-V01-2026",
+    "rate_card": [
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "14ft Eicher",
+        "rate": 10000
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "20ft Truck",
+        "rate": 13600
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "32ft MXL",
+        "rate": 19700
+      },
+      {
+        "lane": "Delhi-Jaipur",
+        "origin": "Delhi",
+        "dest": "Jaipur",
+        "vehicle": "14ft Eicher",
+        "rate": 8000
+      },
+      {
+        "lane": "Delhi-Jaipur",
+        "origin": "Delhi",
+        "dest": "Jaipur",
+        "vehicle": "20ft Truck",
+        "rate": 10900
+      },
+      {
+        "lane": "Delhi-Jaipur",
+        "origin": "Delhi",
+        "dest": "Jaipur",
+        "vehicle": "32ft MXL",
+        "rate": 15750
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "14ft Eicher",
+        "rate": 40050
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "20ft Truck",
+        "rate": 54400
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "32ft MXL",
+        "rate": 78700
+      },
+      {
+        "lane": "Kolkata-Bhubaneswar",
+        "origin": "Kolkata",
+        "dest": "Bhubaneswar",
+        "vehicle": "14ft Eicher",
+        "rate": 12600
+      },
+      {
+        "lane": "Kolkata-Bhubaneswar",
+        "origin": "Kolkata",
+        "dest": "Bhubaneswar",
+        "vehicle": "20ft Truck",
+        "rate": 17100
+      },
+      {
+        "lane": "Kolkata-Bhubaneswar",
+        "origin": "Kolkata",
+        "dest": "Bhubaneswar",
+        "vehicle": "32ft MXL",
+        "rate": 24750
+      }
+    ]
+  },
+  {
+    "id": "V02",
+    "name": "Deccan Roadlines Pvt Ltd",
+    "prefix": "DRL",
+    "city": "Hyderabad",
+    "gstin": "36AABCD3345F1Z8",
+    "fuel_cap_pct": 6.0,
+    "late_penalty_pct_per_day": 1.0,
+    "late_penalty_cap_pct": 10.0,
+    "detention_free_hours": 6,
+    "detention_rate_per_hour": 350,
+    "payment_days": 45,
+    "gst_pct": 18.0,
+    "contract_id": "CT-V02-2026",
+    "rate_card": [
+      {
+        "lane": "Bengaluru-Hyderabad",
+        "origin": "Bengaluru",
+        "dest": "Hyderabad",
+        "vehicle": "14ft Eicher",
+        "rate": 15050
+      },
+      {
+        "lane": "Bengaluru-Hyderabad",
+        "origin": "Bengaluru",
+        "dest": "Hyderabad",
+        "vehicle": "20ft Truck",
+        "rate": 20400
+      },
+      {
+        "lane": "Bengaluru-Hyderabad",
+        "origin": "Bengaluru",
+        "dest": "Hyderabad",
+        "vehicle": "32ft MXL",
+        "rate": 29550
+      },
+      {
+        "lane": "Bengaluru-Coimbatore",
+        "origin": "Bengaluru",
+        "dest": "Coimbatore",
+        "vehicle": "14ft Eicher",
+        "rate": 9650
+      },
+      {
+        "lane": "Bengaluru-Coimbatore",
+        "origin": "Bengaluru",
+        "dest": "Coimbatore",
+        "vehicle": "20ft Truck",
+        "rate": 13050
+      },
+      {
+        "lane": "Bengaluru-Coimbatore",
+        "origin": "Bengaluru",
+        "dest": "Coimbatore",
+        "vehicle": "32ft MXL",
+        "rate": 18900
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "14ft Eicher",
+        "rate": 14000
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "20ft Truck",
+        "rate": 19000
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "32ft MXL",
+        "rate": 27450
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "14ft Eicher",
+        "rate": 14650
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "20ft Truck",
+        "rate": 19850
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "32ft MXL",
+        "rate": 28750
+      }
+    ]
+  },
+  {
+    "id": "V03",
+    "name": "Kaveri Cargo Movers LLP",
+    "prefix": "KCM",
+    "city": "Bengaluru",
+    "gstin": "29AAFFK9081H1ZV",
+    "fuel_cap_pct": 10.0,
+    "late_penalty_pct_per_day": 2.0,
+    "late_penalty_cap_pct": 10.0,
+    "detention_free_hours": 8,
+    "detention_rate_per_hour": 400,
+    "payment_days": 30,
+    "gst_pct": 18.0,
+    "contract_id": "CT-V03-2026",
+    "rate_card": [
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "14ft Eicher",
+        "rate": 9950
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "20ft Truck",
+        "rate": 13500
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "32ft MXL",
+        "rate": 19550
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "14ft Eicher",
+        "rate": 15750
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "20ft Truck",
+        "rate": 21400
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "32ft MXL",
+        "rate": 30950
+      },
+      {
+        "lane": "Bengaluru-Hyderabad",
+        "origin": "Bengaluru",
+        "dest": "Hyderabad",
+        "vehicle": "14ft Eicher",
+        "rate": 16200
+      },
+      {
+        "lane": "Bengaluru-Hyderabad",
+        "origin": "Bengaluru",
+        "dest": "Hyderabad",
+        "vehicle": "20ft Truck",
+        "rate": 21950
+      },
+      {
+        "lane": "Bengaluru-Hyderabad",
+        "origin": "Bengaluru",
+        "dest": "Hyderabad",
+        "vehicle": "32ft MXL",
+        "rate": 31800
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "14ft Eicher",
+        "rate": 39750
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "20ft Truck",
+        "rate": 53950
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "32ft MXL",
+        "rate": 78100
+      }
+    ]
+  },
+  {
+    "id": "V04",
+    "name": "Sagar Transport Co",
+    "prefix": "STC",
+    "city": "Mumbai",
+    "gstin": "27AAHFS2210B1Z3",
+    "fuel_cap_pct": 8.0,
+    "late_penalty_pct_per_day": 1.0,
+    "late_penalty_cap_pct": 10.0,
+    "detention_free_hours": 10,
+    "detention_rate_per_hour": 500,
+    "payment_days": 60,
+    "gst_pct": 18.0,
+    "contract_id": "CT-V04-2026",
+    "rate_card": [
+      {
+        "lane": "Kolkata-Bhubaneswar",
+        "origin": "Kolkata",
+        "dest": "Bhubaneswar",
+        "vehicle": "14ft Eicher",
+        "rate": 11800
+      },
+      {
+        "lane": "Kolkata-Bhubaneswar",
+        "origin": "Kolkata",
+        "dest": "Bhubaneswar",
+        "vehicle": "20ft Truck",
+        "rate": 16000
+      },
+      {
+        "lane": "Kolkata-Bhubaneswar",
+        "origin": "Kolkata",
+        "dest": "Bhubaneswar",
+        "vehicle": "32ft MXL",
+        "rate": 23150
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "14ft Eicher",
+        "rate": 9400
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "20ft Truck",
+        "rate": 12750
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "32ft MXL",
+        "rate": 18450
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "14ft Eicher",
+        "rate": 14200
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "20ft Truck",
+        "rate": 19300
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "32ft MXL",
+        "rate": 27900
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "14ft Eicher",
+        "rate": 37500
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "20ft Truck",
+        "rate": 50900
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "32ft MXL",
+        "rate": 73700
+      }
+    ]
+  },
+  {
+    "id": "V05",
+    "name": "Himalaya Carriers Pvt Ltd",
+    "prefix": "HCP",
+    "city": "Delhi",
+    "gstin": "07AABCH6654L1ZD",
+    "fuel_cap_pct": 6.0,
+    "late_penalty_pct_per_day": 2.0,
+    "late_penalty_cap_pct": 10.0,
+    "detention_free_hours": 6,
+    "detention_rate_per_hour": 300,
+    "payment_days": 30,
+    "gst_pct": 18.0,
+    "contract_id": "CT-V05-2026",
+    "rate_card": [
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "14ft Eicher",
+        "rate": 16100
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "20ft Truck",
+        "rate": 21800
+      },
+      {
+        "lane": "Delhi-Lucknow",
+        "origin": "Delhi",
+        "dest": "Lucknow",
+        "vehicle": "32ft MXL",
+        "rate": 31600
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "14ft Eicher",
+        "rate": 15350
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "20ft Truck",
+        "rate": 20850
+      },
+      {
+        "lane": "Mumbai-Ahmedabad",
+        "origin": "Mumbai",
+        "dest": "Ahmedabad",
+        "vehicle": "32ft MXL",
+        "rate": 30150
+      },
+      {
+        "lane": "Hyderabad-Nagpur",
+        "origin": "Hyderabad",
+        "dest": "Nagpur",
+        "vehicle": "14ft Eicher",
+        "rate": 14500
+      },
+      {
+        "lane": "Hyderabad-Nagpur",
+        "origin": "Hyderabad",
+        "dest": "Nagpur",
+        "vehicle": "20ft Truck",
+        "rate": 19650
+      },
+      {
+        "lane": "Hyderabad-Nagpur",
+        "origin": "Hyderabad",
+        "dest": "Nagpur",
+        "vehicle": "32ft MXL",
+        "rate": 28450
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "14ft Eicher",
+        "rate": 40550
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "20ft Truck",
+        "rate": 55050
+      },
+      {
+        "lane": "Mumbai-Delhi",
+        "origin": "Mumbai",
+        "dest": "Delhi",
+        "vehicle": "32ft MXL",
+        "rate": 79650
+      }
+    ]
+  },
+  {
+    "id": "V06",
+    "name": "Coromandel Logistics Pvt Ltd",
+    "prefix": "CLP",
+    "city": "Chennai",
+    "gstin": "33AACCC1187M1Z5",
+    "fuel_cap_pct": 10.0,
+    "late_penalty_pct_per_day": 1.0,
+    "late_penalty_cap_pct": 10.0,
+    "detention_free_hours": 8,
+    "detention_rate_per_hour": 450,
+    "payment_days": 45,
+    "gst_pct": 18.0,
+    "contract_id": "CT-V06-2026",
+    "rate_card": [
+      {
+        "lane": "Delhi-Jaipur",
+        "origin": "Delhi",
+        "dest": "Jaipur",
+        "vehicle": "14ft Eicher",
+        "rate": 7800
+      },
+      {
+        "lane": "Delhi-Jaipur",
+        "origin": "Delhi",
+        "dest": "Jaipur",
+        "vehicle": "20ft Truck",
+        "rate": 10550
+      },
+      {
+        "lane": "Delhi-Jaipur",
+        "origin": "Delhi",
+        "dest": "Jaipur",
+        "vehicle": "32ft MXL",
+        "rate": 15250
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "14ft Eicher",
+        "rate": 9700
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "20ft Truck",
+        "rate": 13200
+      },
+      {
+        "lane": "Bengaluru-Chennai",
+        "origin": "Bengaluru",
+        "dest": "Chennai",
+        "vehicle": "32ft MXL",
+        "rate": 19100
+      },
+      {
+        "lane": "Pune-Mumbai",
+        "origin": "Pune",
+        "dest": "Mumbai",
+        "vehicle": "14ft Eicher",
+        "rate": 4150
+      },
+      {
+        "lane": "Pune-Mumbai",
+        "origin": "Pune",
+        "dest": "Mumbai",
+        "vehicle": "20ft Truck",
+        "rate": 5650
+      },
+      {
+        "lane": "Pune-Mumbai",
+        "origin": "Pune",
+        "dest": "Mumbai",
+        "vehicle": "32ft MXL",
+        "rate": 8200
+      },
+      {
+        "lane": "Hyderabad-Nagpur",
+        "origin": "Hyderabad",
+        "dest": "Nagpur",
+        "vehicle": "14ft Eicher",
+        "rate": 13900
+      },
+      {
+        "lane": "Hyderabad-Nagpur",
+        "origin": "Hyderabad",
+        "dest": "Nagpur",
+        "vehicle": "20ft Truck",
+        "rate": 18850
+      },
+      {
+        "lane": "Hyderabad-Nagpur",
+        "origin": "Hyderabad",
+        "dest": "Nagpur",
+        "vehicle": "32ft MXL",
+        "rate": 27300
+      }
+    ]
+  }
+]

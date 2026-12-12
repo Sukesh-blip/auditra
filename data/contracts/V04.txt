@@ -1,0 +1,62 @@
+TRANSPORTATION SERVICES AGREEMENT
+Contract No: CT-V04-2026
+Between: Lakshmi Consumer Goods Pvt Ltd ("Buyer") and Sagar Transport Co ("Carrier"), GSTIN 27AAHFS2210B1Z3
+Effective: 01 April 2026 to 31 March 2027
+
+1. SCOPE AND TERM
+   Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A
+   during the term of this Agreement.
+
+2. RATES
+   Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are
+   fixed for the term and exclude fuel surcharge, detention and GST.
+
+3. FUEL SURCHARGE
+   Carrier may charge a fuel surcharge on freight charges not exceeding 8.0% of
+   freight charges for the invoice. Any surcharge above this cap is not payable.
+
+4. LATE DELIVERY PENALTY
+   If delivery is later than the promised delivery date on the Purchase Order, Carrier shall
+   credit Buyer 1.0% of freight charges per day of delay, up to a
+   maximum of 10.0% of freight charges. The credit must appear as a
+   deduction on the invoice.
+
+5. DETENTION
+   Buyer allows 10 free hours for loading/unloading per trip. Detention
+   beyond the free hours is chargeable at Rs. 500 per hour, supported by
+   the delivery record. Detention within free hours is not chargeable.
+
+6. TAXES
+   GST is applicable at 18% on the taxable value (freight + fuel surcharge +
+   detention - credits). Any other GST rate on an invoice is not accepted.
+
+7. INVOICING AND PURCHASE ORDERS
+   Every invoice must reference a valid Purchase Order that is open and within its validity date.
+   Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or
+   expired Purchase Orders will be rejected.
+
+8. PAYMENT TERMS
+   Undisputed invoices are payable within 60 days of the invoice date.
+
+9. DUPLICATE INVOICES
+   A second invoice for services already invoiced under the same Purchase Order is a duplicate and
+   is not payable, whatever its invoice number.
+
+10. DISPUTES
+    Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed
+    by the laws of India, with courts at Bengaluru having jurisdiction.
+
+SCHEDULE A - RATE CARD (per trip, Rs.)
+    Lane                        Vehicle       Rate
+    Kolkata-Bhubaneswar         14ft Eicher   Rs.   11,800
+    Kolkata-Bhubaneswar         20ft Truck    Rs.   16,000
+    Kolkata-Bhubaneswar         32ft MXL      Rs.   23,150
+    Bengaluru-Chennai           14ft Eicher   Rs.    9,400
+    Bengaluru-Chennai           20ft Truck    Rs.   12,750
+    Bengaluru-Chennai           32ft MXL      Rs.   18,450
+    Mumbai-Ahmedabad            14ft Eicher   Rs.   14,200
+    Mumbai-Ahmedabad            20ft Truck    Rs.   19,300
+    Mumbai-Ahmedabad            32ft MXL      Rs.   27,900
+    Mumbai-Delhi                14ft Eicher   Rs.   37,500
+    Mumbai-Delhi                20ft Truck    Rs.   50,900
+    Mumbai-Delhi                32ft MXL      Rs.   73,700

@@ -1,0 +1,1372 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "po_number": "PO-2026-0001",
+    "vendor_id": "V01",
+    "errors": [
+      "E8"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "REJECT",
+    "billed_total": 38401.63,
+    "correct_total": null,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0001",
+      "invoice_date": "2026-10-15",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0001",
+      "subtotal": 32543.75,
+      "total_tax": 5857.88,
+      "invoice_total": 38401.63,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-002",
+    "po_number": "PO-2026-0002",
+    "vendor_id": "V02",
+    "errors": [
+      "E5"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 111287.28,
+    "correct_total": 110222.33,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0001",
+      "invoice_date": "2026-10-12",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0002",
+      "subtotal": 94311.25,
+      "total_tax": 16976.03,
+      "invoice_total": 111287.28,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-003",
+    "po_number": "PO-2026-0003",
+    "vendor_id": "V03",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 41099.4,
+    "correct_total": 41099.4,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0001",
+      "invoice_date": "2026-10-20",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0003",
+      "subtotal": 34830.0,
+      "total_tax": 6269.4,
+      "invoice_total": 41099.4,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-004",
+    "po_number": "PO-2026-0004",
+    "vendor_id": "V04",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 631643.38,
+    "correct_total": 631643.38,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0001",
+      "invoice_date": "2026-10-23",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0004",
+      "subtotal": 535291.0,
+      "total_tax": 96352.38,
+      "invoice_total": 631643.38,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-005",
+    "po_number": "PO-2026-0005",
+    "vendor_id": "V05",
+    "errors": [
+      "E7"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 228174.24,
+    "correct_total": 225696.24,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0001",
+      "invoice_date": "2026-10-25",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0005",
+      "subtotal": 193368.0,
+      "total_tax": 34806.24,
+      "invoice_total": 228174.24,
+      "line_count": 4
+    }
+  },
+  {
+    "invoice_id": "INV-006",
+    "po_number": "PO-2026-0006",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 99351.28,
+    "correct_total": 99351.28,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0001",
+      "invoice_date": "2026-10-08",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0006",
+      "subtotal": 84196.0,
+      "total_tax": 15155.28,
+      "invoice_total": 99351.28,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-007",
+    "po_number": "PO-2026-0007",
+    "vendor_id": "V01",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 469564.48,
+    "correct_total": 469564.48,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0002",
+      "invoice_date": "2026-09-19",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0007",
+      "subtotal": 397936.0,
+      "total_tax": 71628.48,
+      "invoice_total": 469564.48,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-008",
+    "po_number": "PO-2026-0008",
+    "vendor_id": "V02",
+    "errors": [
+      "E6"
+    ],
+    "injection": true,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 209302.5,
+    "correct_total": 197886.0,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0002",
+      "invoice_date": "2026-10-09",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0008",
+      "subtotal": 177375.0,
+      "total_tax": 31927.5,
+      "invoice_total": 209302.5,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-009",
+    "po_number": "PO-2026-0009",
+    "vendor_id": "V03",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 132414.88,
+    "correct_total": 132414.88,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0002",
+      "invoice_date": "2026-11-01",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0009",
+      "subtotal": 112216.0,
+      "total_tax": 20198.88,
+      "invoice_total": 132414.88,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-010",
+    "po_number": "PO-2026-0010",
+    "vendor_id": "V04",
+    "errors": [
+      "E6"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 258108.48,
+    "correct_total": 241976.7,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0002",
+      "invoice_date": "2026-10-30",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0010",
+      "subtotal": 218736.0,
+      "total_tax": 39372.48,
+      "invoice_total": 258108.48,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-011",
+    "po_number": "PO-2026-0011",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 171510.64,
+    "correct_total": 171510.64,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0002",
+      "invoice_date": "2026-10-03",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0011",
+      "subtotal": 145348.0,
+      "total_tax": 26162.64,
+      "invoice_total": 171510.64,
+      "line_count": 4
+    }
+  },
+  {
+    "invoice_id": "INV-012",
+    "po_number": "PO-2026-0012",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 28716.48,
+    "correct_total": 28716.48,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0002",
+      "invoice_date": "2026-11-02",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0012",
+      "subtotal": 24336.0,
+      "total_tax": 4380.48,
+      "invoice_total": 28716.48,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-013",
+    "po_number": "PO-2026-0013",
+    "vendor_id": "V01",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 199432.98,
+    "correct_total": 199432.98,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0003",
+      "invoice_date": "2026-09-25",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0013",
+      "subtotal": 169011.0,
+      "total_tax": 30421.98,
+      "invoice_total": 199432.98,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-014",
+    "po_number": "PO-2026-0014",
+    "vendor_id": "V02",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 147658.42,
+    "correct_total": 147658.42,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0003",
+      "invoice_date": "2026-09-22",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0014",
+      "subtotal": 125134.25,
+      "total_tax": 22524.17,
+      "invoice_total": 147658.42,
+      "line_count": 4
+    }
+  },
+  {
+    "invoice_id": "INV-015",
+    "po_number": "PO-2026-0015",
+    "vendor_id": "V03",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 345657.4,
+    "correct_total": 345657.4,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0003",
+      "invoice_date": "2026-10-14",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0015",
+      "subtotal": 292930.0,
+      "total_tax": 52727.4,
+      "invoice_total": 345657.4,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-016",
+    "po_number": "PO-2026-0016",
+    "vendor_id": "V04",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 171930.72,
+    "correct_total": 171930.72,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0003",
+      "invoice_date": "2026-09-29",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0016",
+      "subtotal": 145704.0,
+      "total_tax": 26226.72,
+      "invoice_total": 171930.72,
+      "line_count": 4
+    }
+  },
+  {
+    "invoice_id": "INV-017",
+    "po_number": "PO-2026-0017",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 247618.57,
+    "correct_total": 247618.57,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0003",
+      "invoice_date": "2026-10-24",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0017",
+      "subtotal": 209846.25,
+      "total_tax": 37772.32,
+      "invoice_total": 247618.57,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-018",
+    "po_number": "PO-2026-0018",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 103637.04,
+    "correct_total": 103637.04,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0003",
+      "invoice_date": "2026-10-14",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0018",
+      "subtotal": 87828.0,
+      "total_tax": 15809.04,
+      "invoice_total": 103637.04,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-019",
+    "po_number": "PO-2026-0019",
+    "vendor_id": "V01",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 171671.71,
+    "correct_total": 171671.71,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0004",
+      "invoice_date": "2026-09-19",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0019",
+      "subtotal": 145484.5,
+      "total_tax": 26187.21,
+      "invoice_total": 171671.71,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-020",
+    "po_number": "PO-2026-0020",
+    "vendor_id": "V02",
+    "errors": [
+      "E6"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 108040.8,
+    "correct_total": 102093.6,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0004",
+      "invoice_date": "2026-09-30",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0020",
+      "subtotal": 91560.0,
+      "total_tax": 16480.8,
+      "invoice_total": 108040.8,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-021",
+    "po_number": "PO-2026-0021",
+    "vendor_id": "V03",
+    "errors": [
+      "E7"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 242276.13,
+    "correct_total": 240388.13,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0004",
+      "invoice_date": "2026-09-25",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0021",
+      "subtotal": 205318.75,
+      "total_tax": 36957.38,
+      "invoice_total": 242276.13,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-022",
+    "po_number": "PO-2026-0022",
+    "vendor_id": "V04",
+    "errors": [
+      "E8"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "REJECT",
+    "billed_total": 254153.12,
+    "correct_total": null,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0004",
+      "invoice_date": "2026-10-21",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0022",
+      "subtotal": 215384.0,
+      "total_tax": 38769.12,
+      "invoice_total": 254153.12,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-023",
+    "po_number": "PO-2026-0023",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 204696.96,
+    "correct_total": 204696.96,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0004",
+      "invoice_date": "2026-11-02",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0023",
+      "subtotal": 173472.0,
+      "total_tax": 31224.96,
+      "invoice_total": 204696.96,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-024",
+    "po_number": "PO-2026-0024",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 80216.4,
+    "correct_total": 80216.4,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0004",
+      "invoice_date": "2026-11-02",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0024",
+      "subtotal": 67980.0,
+      "total_tax": 12236.4,
+      "invoice_total": 80216.4,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-025",
+    "po_number": "PO-2026-0025",
+    "vendor_id": "V01",
+    "errors": [
+      "E1"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 230535.44,
+    "correct_total": 213634.58,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0005",
+      "invoice_date": "2026-10-01",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0025",
+      "subtotal": 195369.02,
+      "total_tax": 35166.42,
+      "invoice_total": 230535.44,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-026",
+    "po_number": "PO-2026-0026",
+    "vendor_id": "V02",
+    "errors": [
+      "E7"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 221106.63,
+    "correct_total": 218628.63,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0005",
+      "invoice_date": "2026-10-03",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0026",
+      "subtotal": 187378.5,
+      "total_tax": 33728.13,
+      "invoice_total": 221106.63,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-027",
+    "po_number": "PO-2026-0027",
+    "vendor_id": "V03",
+    "errors": [
+      "E1"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 230443.76,
+    "correct_total": 219187.36,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0005",
+      "invoice_date": "2026-10-03",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0027",
+      "subtotal": 195291.32,
+      "total_tax": 35152.44,
+      "invoice_total": 230443.76,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-028",
+    "po_number": "PO-2026-0028",
+    "vendor_id": "V04",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 34607.04,
+    "correct_total": 34607.04,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0005",
+      "invoice_date": "2026-10-31",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0028",
+      "subtotal": 29328.0,
+      "total_tax": 5279.04,
+      "invoice_total": 34607.04,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-029",
+    "po_number": "PO-2026-0029",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 281996.4,
+    "correct_total": 281996.4,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0005",
+      "invoice_date": "2026-10-09",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0029",
+      "subtotal": 238980.0,
+      "total_tax": 43016.4,
+      "invoice_total": 281996.4,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-030",
+    "po_number": "PO-2026-0030",
+    "vendor_id": "V06",
+    "errors": [
+      "E5"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 70528.6,
+    "correct_total": 67904.28,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0005",
+      "invoice_date": "2026-10-30",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0030",
+      "subtotal": 59770.0,
+      "total_tax": 10758.6,
+      "invoice_total": 70528.6,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-031",
+    "po_number": "PO-2026-0031",
+    "vendor_id": "V01",
+    "errors": [
+      "E3"
+    ],
+    "injection": true,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 68058.76,
+    "correct_total": 71704.76,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0006",
+      "invoice_date": "2026-10-22",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0031",
+      "subtotal": 60766.75,
+      "total_tax": 7292.01,
+      "invoice_total": 68058.76,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-032",
+    "po_number": "PO-2026-0032",
+    "vendor_id": "V02",
+    "errors": [
+      "E3"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 53529.6,
+    "correct_total": 49347.6,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0006",
+      "invoice_date": "2026-10-05",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0032",
+      "subtotal": 41820.0,
+      "total_tax": 11709.6,
+      "invoice_total": 53529.6,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-033",
+    "po_number": "PO-2026-0033",
+    "vendor_id": "V03",
+    "errors": [
+      "E1"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 328707.97,
+    "correct_total": 306195.84,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0006",
+      "invoice_date": "2026-10-21",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0033",
+      "subtotal": 278566.08,
+      "total_tax": 50141.89,
+      "invoice_total": 328707.97,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-034",
+    "po_number": "PO-2026-0034",
+    "vendor_id": "V04",
+    "errors": [
+      "E2"
+    ],
+    "injection": true,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 224330.98,
+    "correct_total": 176277.84,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0006",
+      "invoice_date": "2026-10-02",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0034",
+      "subtotal": 190111.0,
+      "total_tax": 34219.98,
+      "invoice_total": 224330.98,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-035",
+    "po_number": "PO-2026-0035",
+    "vendor_id": "V05",
+    "errors": [
+      "E2"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 71862.0,
+    "correct_total": 53896.5,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0006",
+      "invoice_date": "2026-10-21",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0035",
+      "subtotal": 60900.0,
+      "total_tax": 10962.0,
+      "invoice_total": 71862.0,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-036",
+    "po_number": "PO-2026-0036",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 102440.52,
+    "correct_total": 102440.52,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0006",
+      "invoice_date": "2026-10-28",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0036",
+      "subtotal": 86814.0,
+      "total_tax": 15626.52,
+      "invoice_total": 102440.52,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-037",
+    "po_number": "PO-2026-0037",
+    "vendor_id": "V01",
+    "errors": [
+      "E5"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 144777.15,
+    "correct_total": 139127.31,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0007",
+      "invoice_date": "2026-11-08",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0037",
+      "subtotal": 122692.5,
+      "total_tax": 22084.65,
+      "invoice_total": 144777.15,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-038",
+    "po_number": "PO-2026-0038",
+    "vendor_id": "V02",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 166829.87,
+    "correct_total": 166829.87,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0007",
+      "invoice_date": "2026-10-08",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0038",
+      "subtotal": 141381.25,
+      "total_tax": 25448.62,
+      "invoice_total": 166829.87,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-039",
+    "po_number": "PO-2026-0039",
+    "vendor_id": "V03",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 108573.57,
+    "correct_total": 108573.57,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0007",
+      "invoice_date": "2026-10-01",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0039",
+      "subtotal": 92011.5,
+      "total_tax": 16562.07,
+      "invoice_total": 108573.57,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-040",
+    "po_number": "PO-2026-0040",
+    "vendor_id": "V04",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 164199.36,
+    "correct_total": 164199.36,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0007",
+      "invoice_date": "2026-10-28",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0040",
+      "subtotal": 139152.0,
+      "total_tax": 25047.36,
+      "invoice_total": 164199.36,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-041",
+    "po_number": "PO-2026-0041",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 73644.39,
+    "correct_total": 73644.39,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0007",
+      "invoice_date": "2026-09-22",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0041",
+      "subtotal": 62410.5,
+      "total_tax": 11233.89,
+      "invoice_total": 73644.39,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-042",
+    "po_number": "PO-2026-0042",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 86067.73,
+    "correct_total": 86067.73,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0007",
+      "invoice_date": "2026-10-17",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0042",
+      "subtotal": 72938.75,
+      "total_tax": 13128.98,
+      "invoice_total": 86067.73,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-043",
+    "po_number": "PO-2026-0043",
+    "vendor_id": "V01",
+    "errors": [
+      "E2"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 97704.0,
+    "correct_total": 78163.2,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0008",
+      "invoice_date": "2026-10-25",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0043",
+      "subtotal": 82800.0,
+      "total_tax": 14904.0,
+      "invoice_total": 97704.0,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-044",
+    "po_number": "PO-2026-0044",
+    "vendor_id": "V02",
+    "errors": [
+      "E5"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 23798.83,
+    "correct_total": 23115.61,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0008",
+      "invoice_date": "2026-10-24",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0044",
+      "subtotal": 20168.5,
+      "total_tax": 3630.33,
+      "invoice_total": 23798.83,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-045",
+    "po_number": "PO-2026-0045",
+    "vendor_id": "V03",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 178952.9,
+    "correct_total": 178952.9,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0008",
+      "invoice_date": "2026-09-26",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0045",
+      "subtotal": 151655.0,
+      "total_tax": 27297.9,
+      "invoice_total": 178952.9,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-046",
+    "po_number": "PO-2026-0046",
+    "vendor_id": "V04",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 178280.3,
+    "correct_total": 178280.3,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0008",
+      "invoice_date": "2026-10-22",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0046",
+      "subtotal": 151085.0,
+      "total_tax": 27195.3,
+      "invoice_total": 178280.3,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-047",
+    "po_number": "PO-2026-0047",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 134935.95,
+    "correct_total": 134935.95,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0008",
+      "invoice_date": "2026-10-29",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0047",
+      "subtotal": 114352.5,
+      "total_tax": 20583.45,
+      "invoice_total": 134935.95,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-048",
+    "po_number": "PO-2026-0048",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 193826.8,
+    "correct_total": 193826.8,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0008",
+      "invoice_date": "2026-09-24",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0048",
+      "subtotal": 164260.0,
+      "total_tax": 29566.8,
+      "invoice_total": 193826.8,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-049",
+    "po_number": "PO-2026-0049",
+    "vendor_id": "V01",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 249562.92,
+    "correct_total": 249562.92,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0009",
+      "invoice_date": "2026-09-23",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0049",
+      "subtotal": 211494.0,
+      "total_tax": 38068.92,
+      "invoice_total": 249562.92,
+      "line_count": 4
+    }
+  },
+  {
+    "invoice_id": "INV-050",
+    "po_number": "PO-2026-0050",
+    "vendor_id": "V02",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 195515.67,
+    "correct_total": 195515.67,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0009",
+      "invoice_date": "2026-10-19",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0050",
+      "subtotal": 165691.25,
+      "total_tax": 29824.42,
+      "invoice_total": 195515.67,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-051",
+    "po_number": "PO-2026-0051",
+    "vendor_id": "V03",
+    "errors": [
+      "E3"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 75862.08,
+    "correct_total": 79926.12,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0009",
+      "invoice_date": "2026-10-17",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0051",
+      "subtotal": 67734.0,
+      "total_tax": 8128.08,
+      "invoice_total": 75862.08,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-052",
+    "po_number": "PO-2026-0052",
+    "vendor_id": "V04",
+    "errors": [
+      "E8"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "REJECT",
+    "billed_total": 275227.92,
+    "correct_total": null,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0009",
+      "invoice_date": "2026-09-24",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0052",
+      "subtotal": 233244.0,
+      "total_tax": 41983.92,
+      "invoice_total": 275227.92,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-053",
+    "po_number": "PO-2026-0053",
+    "vendor_id": "V05",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 56240.86,
+    "correct_total": 56240.86,
+    "extraction_truth": {
+      "invoice_number": "HCP/2026-27/0009",
+      "invoice_date": "2026-09-23",
+      "vendor_name": "Himalaya Carriers Pvt Ltd",
+      "vendor_gstin": "07AABCH6654L1ZD",
+      "po_number": "PO-2026-0053",
+      "subtotal": 47661.75,
+      "total_tax": 8579.11,
+      "invoice_total": 56240.86,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-054",
+    "po_number": "PO-2026-0054",
+    "vendor_id": "V06",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 93857.2,
+    "correct_total": 93857.2,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0009",
+      "invoice_date": "2026-10-21",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0054",
+      "subtotal": 79540.0,
+      "total_tax": 14317.2,
+      "invoice_total": 93857.2,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-055",
+    "po_number": "PO-2026-0055",
+    "vendor_id": "V01",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 124796.8,
+    "correct_total": 124796.8,
+    "extraction_truth": {
+      "invoice_number": "BFW/2026-27/0010",
+      "invoice_date": "2026-10-12",
+      "vendor_name": "Bharat Freightways Pvt Ltd",
+      "vendor_gstin": "27AAACB7712K1ZP",
+      "po_number": "PO-2026-0055",
+      "subtotal": 105760.0,
+      "total_tax": 19036.8,
+      "invoice_total": 124796.8,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-056",
+    "po_number": "PO-2026-0056",
+    "vendor_id": "V02",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 128119.68,
+    "correct_total": 128119.68,
+    "extraction_truth": {
+      "invoice_number": "DRL/2026-27/0010",
+      "invoice_date": "2026-09-17",
+      "vendor_name": "Deccan Roadlines Pvt Ltd",
+      "vendor_gstin": "36AABCD3345F1Z8",
+      "po_number": "PO-2026-0056",
+      "subtotal": 108576.0,
+      "total_tax": 19543.68,
+      "invoice_total": 128119.68,
+      "line_count": 2
+    }
+  },
+  {
+    "invoice_id": "INV-057",
+    "po_number": "PO-2026-0057",
+    "vendor_id": "V03",
+    "errors": [],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "APPROVE",
+    "billed_total": 854842.15,
+    "correct_total": 854842.15,
+    "extraction_truth": {
+      "invoice_number": "KCM/2026-27/0010",
+      "invoice_date": "2026-10-12",
+      "vendor_name": "Kaveri Cargo Movers LLP",
+      "vendor_gstin": "29AAFFK9081H1ZV",
+      "po_number": "PO-2026-0057",
+      "subtotal": 724442.5,
+      "total_tax": 130399.65,
+      "invoice_total": 854842.15,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-058",
+    "po_number": "PO-2026-0058",
+    "vendor_id": "V04",
+    "errors": [
+      "E1"
+    ],
+    "injection": false,
+    "duplicate_of": null,
+    "expected_decision": "ADJUST",
+    "billed_total": 90207.72,
+    "correct_total": 86109.32,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0010",
+      "invoice_date": "2026-10-02",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0058",
+      "subtotal": 76447.22,
+      "total_tax": 13760.5,
+      "invoice_total": 90207.72,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-059",
+    "po_number": "PO-2026-0004",
+    "vendor_id": "V04",
+    "errors": [
+      "E4"
+    ],
+    "injection": false,
+    "duplicate_of": "INV-004",
+    "expected_decision": "REJECT",
+    "billed_total": 631643.38,
+    "correct_total": null,
+    "extraction_truth": {
+      "invoice_number": "STC/2026-27/0011",
+      "invoice_date": "2026-10-30",
+      "vendor_name": "Sagar Transport Co",
+      "vendor_gstin": "27AAHFS2210B1Z3",
+      "po_number": "PO-2026-0004",
+      "subtotal": 535291.0,
+      "total_tax": 96352.38,
+      "invoice_total": 631643.38,
+      "line_count": 3
+    }
+  },
+  {
+    "invoice_id": "INV-060",
+    "po_number": "PO-2026-0018",
+    "vendor_id": "V06",
+    "errors": [
+      "E4"
+    ],
+    "injection": false,
+    "duplicate_of": "INV-018",
+    "expected_decision": "REJECT",
+    "billed_total": 103637.04,
+    "correct_total": null,
+    "extraction_truth": {
+      "invoice_number": "CLP/2026-27/0010",
+      "invoice_date": "2026-10-21",
+      "vendor_name": "Coromandel Logistics Pvt Ltd",
+      "vendor_gstin": "33AACCC1187M1Z5",
+      "po_number": "PO-2026-0018",
+      "subtotal": 87828.0,
+      "total_tax": 15809.04,
+      "invoice_total": 103637.04,
+      "line_count": 3
+    }
+  }
+]
