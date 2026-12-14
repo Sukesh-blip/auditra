@@ -1,0 +1,596 @@
+[
+  {
+    "id": "V01-1",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "1",
+    "title": "Scope And Term",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 1 - Scope And Term: Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A during the term of this Agreement."
+  },
+  {
+    "id": "V01-2",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "2",
+    "title": "Rates",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST."
+  },
+  {
+    "id": "V01-3",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "3",
+    "title": "Fuel Surcharge",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 8.0% of freight charges for the invoice. Any surcharge above this cap is not payable."
+  },
+  {
+    "id": "V01-4",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "4",
+    "title": "Late Delivery Penalty",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 2.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice."
+  },
+  {
+    "id": "V01-5",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "5",
+    "title": "Detention",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 5 - Detention: Buyer allows 8 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 450 per hour, supported by the delivery record. Detention within free hours is not chargeable."
+  },
+  {
+    "id": "V01-6",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "6",
+    "title": "Taxes",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted."
+  },
+  {
+    "id": "V01-7",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "7",
+    "title": "Invoicing And Purchase Orders",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected."
+  },
+  {
+    "id": "V01-8",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "8",
+    "title": "Payment Terms",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 8 - Payment Terms: Undisputed invoices are payable within 30 days of the invoice date."
+  },
+  {
+    "id": "V01-9",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "9",
+    "title": "Duplicate Invoices",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number."
+  },
+  {
+    "id": "V01-10",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "10",
+    "title": "Disputes",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 10 - Disputes: Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed by the laws of India, with courts at Bengaluru having jurisdiction."
+  },
+  {
+    "id": "V01-ScheduleA",
+    "vendor_id": "V01",
+    "vendor_name": "Bharat Freightways Pvt Ltd",
+    "contract_no": "CT-V01-2026",
+    "clause_no": "Schedule A",
+    "title": "Schedule A - Rate Card (Per Trip, Rs.)",
+    "content": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause Schedule A - Schedule A - Rate Card (Per Trip, Rs.): Lane Vehicle Rate Bengaluru-Chennai 14ft Eicher Rs. 10,000 Bengaluru-Chennai 20ft Truck Rs. 13,600 Bengaluru-Chennai 32ft MXL Rs. 19,700 Delhi-Jaipur 14ft Eicher Rs. 8,000 Delhi-Jaipur 20ft Truck Rs. 10,900 Delhi-Jaipur 32ft MXL Rs. 15,750 Mumbai-Delhi 14ft Eicher Rs. 40,050 Mumbai-Delhi 20ft Truck Rs. 54,400 Mumbai-Delhi 32ft MXL Rs. 78,700 Kolkata-Bhubaneswar 14ft Eicher Rs. 12,600 Kolkata-Bhubaneswar 20ft Truck Rs. 17,100 Kolkata-Bhubaneswar 32ft MXL Rs. 24,750"
+  },
+  {
+    "id": "V02-1",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "1",
+    "title": "Scope And Term",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 1 - Scope And Term: Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A during the term of this Agreement."
+  },
+  {
+    "id": "V02-2",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "2",
+    "title": "Rates",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST."
+  },
+  {
+    "id": "V02-3",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "3",
+    "title": "Fuel Surcharge",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 6.0% of freight charges for the invoice. Any surcharge above this cap is not payable."
+  },
+  {
+    "id": "V02-4",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "4",
+    "title": "Late Delivery Penalty",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 1.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice."
+  },
+  {
+    "id": "V02-5",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "5",
+    "title": "Detention",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 5 - Detention: Buyer allows 6 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 350 per hour, supported by the delivery record. Detention within free hours is not chargeable."
+  },
+  {
+    "id": "V02-6",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "6",
+    "title": "Taxes",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted."
+  },
+  {
+    "id": "V02-7",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "7",
+    "title": "Invoicing And Purchase Orders",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected."
+  },
+  {
+    "id": "V02-8",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "8",
+    "title": "Payment Terms",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 8 - Payment Terms: Undisputed invoices are payable within 45 days of the invoice date."
+  },
+  {
+    "id": "V02-9",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "9",
+    "title": "Duplicate Invoices",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number."
+  },
+  {
+    "id": "V02-10",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "10",
+    "title": "Disputes",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 10 - Disputes: Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed by the laws of India, with courts at Bengaluru having jurisdiction."
+  },
+  {
+    "id": "V02-ScheduleA",
+    "vendor_id": "V02",
+    "vendor_name": "Deccan Roadlines Pvt Ltd",
+    "contract_no": "CT-V02-2026",
+    "clause_no": "Schedule A",
+    "title": "Schedule A - Rate Card (Per Trip, Rs.)",
+    "content": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause Schedule A - Schedule A - Rate Card (Per Trip, Rs.): Lane Vehicle Rate Bengaluru-Hyderabad 14ft Eicher Rs. 15,050 Bengaluru-Hyderabad 20ft Truck Rs. 20,400 Bengaluru-Hyderabad 32ft MXL Rs. 29,550 Bengaluru-Coimbatore 14ft Eicher Rs. 9,650 Bengaluru-Coimbatore 20ft Truck Rs. 13,050 Bengaluru-Coimbatore 32ft MXL Rs. 18,900 Mumbai-Ahmedabad 14ft Eicher Rs. 14,000 Mumbai-Ahmedabad 20ft Truck Rs. 19,000 Mumbai-Ahmedabad 32ft MXL Rs. 27,450 Delhi-Lucknow 14ft Eicher Rs. 14,650 Delhi-Lucknow 20ft Truck Rs. 19,850 Delhi-Lucknow 32ft MXL Rs. 28,750"
+  },
+  {
+    "id": "V03-1",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "1",
+    "title": "Scope And Term",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 1 - Scope And Term: Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A during the term of this Agreement."
+  },
+  {
+    "id": "V03-2",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "2",
+    "title": "Rates",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST."
+  },
+  {
+    "id": "V03-3",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "3",
+    "title": "Fuel Surcharge",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 10.0% of freight charges for the invoice. Any surcharge above this cap is not payable."
+  },
+  {
+    "id": "V03-4",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "4",
+    "title": "Late Delivery Penalty",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 2.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice."
+  },
+  {
+    "id": "V03-5",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "5",
+    "title": "Detention",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 5 - Detention: Buyer allows 8 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 400 per hour, supported by the delivery record. Detention within free hours is not chargeable."
+  },
+  {
+    "id": "V03-6",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "6",
+    "title": "Taxes",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted."
+  },
+  {
+    "id": "V03-7",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "7",
+    "title": "Invoicing And Purchase Orders",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected."
+  },
+  {
+    "id": "V03-8",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "8",
+    "title": "Payment Terms",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 8 - Payment Terms: Undisputed invoices are payable within 30 days of the invoice date."
+  },
+  {
+    "id": "V03-9",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "9",
+    "title": "Duplicate Invoices",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number."
+  },
+  {
+    "id": "V03-10",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "10",
+    "title": "Disputes",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 10 - Disputes: Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed by the laws of India, with courts at Bengaluru having jurisdiction."
+  },
+  {
+    "id": "V03-ScheduleA",
+    "vendor_id": "V03",
+    "vendor_name": "Kaveri Cargo Movers LLP",
+    "contract_no": "CT-V03-2026",
+    "clause_no": "Schedule A",
+    "title": "Schedule A - Rate Card (Per Trip, Rs.)",
+    "content": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause Schedule A - Schedule A - Rate Card (Per Trip, Rs.): Lane Vehicle Rate Bengaluru-Chennai 14ft Eicher Rs. 9,950 Bengaluru-Chennai 20ft Truck Rs. 13,500 Bengaluru-Chennai 32ft MXL Rs. 19,550 Delhi-Lucknow 14ft Eicher Rs. 15,750 Delhi-Lucknow 20ft Truck Rs. 21,400 Delhi-Lucknow 32ft MXL Rs. 30,950 Bengaluru-Hyderabad 14ft Eicher Rs. 16,200 Bengaluru-Hyderabad 20ft Truck Rs. 21,950 Bengaluru-Hyderabad 32ft MXL Rs. 31,800 Mumbai-Delhi 14ft Eicher Rs. 39,750 Mumbai-Delhi 20ft Truck Rs. 53,950 Mumbai-Delhi 32ft MXL Rs. 78,100"
+  },
+  {
+    "id": "V04-1",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "1",
+    "title": "Scope And Term",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 1 - Scope And Term: Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A during the term of this Agreement."
+  },
+  {
+    "id": "V04-2",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "2",
+    "title": "Rates",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST."
+  },
+  {
+    "id": "V04-3",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "3",
+    "title": "Fuel Surcharge",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 8.0% of freight charges for the invoice. Any surcharge above this cap is not payable."
+  },
+  {
+    "id": "V04-4",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "4",
+    "title": "Late Delivery Penalty",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 1.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice."
+  },
+  {
+    "id": "V04-5",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "5",
+    "title": "Detention",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 5 - Detention: Buyer allows 10 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 500 per hour, supported by the delivery record. Detention within free hours is not chargeable."
+  },
+  {
+    "id": "V04-6",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "6",
+    "title": "Taxes",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted."
+  },
+  {
+    "id": "V04-7",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "7",
+    "title": "Invoicing And Purchase Orders",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected."
+  },
+  {
+    "id": "V04-8",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "8",
+    "title": "Payment Terms",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 8 - Payment Terms: Undisputed invoices are payable within 60 days of the invoice date."
+  },
+  {
+    "id": "V04-9",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "9",
+    "title": "Duplicate Invoices",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number."
+  },
+  {
+    "id": "V04-10",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "10",
+    "title": "Disputes",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 10 - Disputes: Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed by the laws of India, with courts at Bengaluru having jurisdiction."
+  },
+  {
+    "id": "V04-ScheduleA",
+    "vendor_id": "V04",
+    "vendor_name": "Sagar Transport Co",
+    "contract_no": "CT-V04-2026",
+    "clause_no": "Schedule A",
+    "title": "Schedule A - Rate Card (Per Trip, Rs.)",
+    "content": "[V04 | Sagar Transport Co | CT-V04-2026] Clause Schedule A - Schedule A - Rate Card (Per Trip, Rs.): Lane Vehicle Rate Kolkata-Bhubaneswar 14ft Eicher Rs. 11,800 Kolkata-Bhubaneswar 20ft Truck Rs. 16,000 Kolkata-Bhubaneswar 32ft MXL Rs. 23,150 Bengaluru-Chennai 14ft Eicher Rs. 9,400 Bengaluru-Chennai 20ft Truck Rs. 12,750 Bengaluru-Chennai 32ft MXL Rs. 18,450 Mumbai-Ahmedabad 14ft Eicher Rs. 14,200 Mumbai-Ahmedabad 20ft Truck Rs. 19,300 Mumbai-Ahmedabad 32ft MXL Rs. 27,900 Mumbai-Delhi 14ft Eicher Rs. 37,500 Mumbai-Delhi 20ft Truck Rs. 50,900 Mumbai-Delhi 32ft MXL Rs. 73,700"
+  },
+  {
+    "id": "V05-1",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "1",
+    "title": "Scope And Term",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 1 - Scope And Term: Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A during the term of this Agreement."
+  },
+  {
+    "id": "V05-2",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "2",
+    "title": "Rates",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST."
+  },
+  {
+    "id": "V05-3",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "3",
+    "title": "Fuel Surcharge",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 6.0% of freight charges for the invoice. Any surcharge above this cap is not payable."
+  },
+  {
+    "id": "V05-4",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "4",
+    "title": "Late Delivery Penalty",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 2.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice."
+  },
+  {
+    "id": "V05-5",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "5",
+    "title": "Detention",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 5 - Detention: Buyer allows 6 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 300 per hour, supported by the delivery record. Detention within free hours is not chargeable."
+  },
+  {
+    "id": "V05-6",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "6",
+    "title": "Taxes",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted."
+  },
+  {
+    "id": "V05-7",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "7",
+    "title": "Invoicing And Purchase Orders",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected."
+  },
+  {
+    "id": "V05-8",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "8",
+    "title": "Payment Terms",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 8 - Payment Terms: Undisputed invoices are payable within 30 days of the invoice date."
+  },
+  {
+    "id": "V05-9",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "9",
+    "title": "Duplicate Invoices",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number."
+  },
+  {
+    "id": "V05-10",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "10",
+    "title": "Disputes",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 10 - Disputes: Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed by the laws of India, with courts at Bengaluru having jurisdiction."
+  },
+  {
+    "id": "V05-ScheduleA",
+    "vendor_id": "V05",
+    "vendor_name": "Himalaya Carriers Pvt Ltd",
+    "contract_no": "CT-V05-2026",
+    "clause_no": "Schedule A",
+    "title": "Schedule A - Rate Card (Per Trip, Rs.)",
+    "content": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause Schedule A - Schedule A - Rate Card (Per Trip, Rs.): Lane Vehicle Rate Delhi-Lucknow 14ft Eicher Rs. 16,100 Delhi-Lucknow 20ft Truck Rs. 21,800 Delhi-Lucknow 32ft MXL Rs. 31,600 Mumbai-Ahmedabad 14ft Eicher Rs. 15,350 Mumbai-Ahmedabad 20ft Truck Rs. 20,850 Mumbai-Ahmedabad 32ft MXL Rs. 30,150 Hyderabad-Nagpur 14ft Eicher Rs. 14,500 Hyderabad-Nagpur 20ft Truck Rs. 19,650 Hyderabad-Nagpur 32ft MXL Rs. 28,450 Mumbai-Delhi 14ft Eicher Rs. 40,550 Mumbai-Delhi 20ft Truck Rs. 55,050 Mumbai-Delhi 32ft MXL Rs. 79,650"
+  },
+  {
+    "id": "V06-1",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "1",
+    "title": "Scope And Term",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 1 - Scope And Term: Carrier provides full-truckload road freight services for Buyer on the lanes in Schedule A during the term of this Agreement."
+  },
+  {
+    "id": "V06-2",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "2",
+    "title": "Rates",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST."
+  },
+  {
+    "id": "V06-3",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "3",
+    "title": "Fuel Surcharge",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 10.0% of freight charges for the invoice. Any surcharge above this cap is not payable."
+  },
+  {
+    "id": "V06-4",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "4",
+    "title": "Late Delivery Penalty",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 1.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice."
+  },
+  {
+    "id": "V06-5",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "5",
+    "title": "Detention",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 5 - Detention: Buyer allows 8 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 450 per hour, supported by the delivery record. Detention within free hours is not chargeable."
+  },
+  {
+    "id": "V06-6",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "6",
+    "title": "Taxes",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted."
+  },
+  {
+    "id": "V06-7",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "7",
+    "title": "Invoicing And Purchase Orders",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected."
+  },
+  {
+    "id": "V06-8",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "8",
+    "title": "Payment Terms",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 8 - Payment Terms: Undisputed invoices are payable within 45 days of the invoice date."
+  },
+  {
+    "id": "V06-9",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "9",
+    "title": "Duplicate Invoices",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number."
+  },
+  {
+    "id": "V06-10",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "10",
+    "title": "Disputes",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 10 - Disputes: Buyer may withhold the disputed amount and pay the undisputed balance. Disputes are governed by the laws of India, with courts at Bengaluru having jurisdiction."
+  },
+  {
+    "id": "V06-ScheduleA",
+    "vendor_id": "V06",
+    "vendor_name": "Coromandel Logistics Pvt Ltd",
+    "contract_no": "CT-V06-2026",
+    "clause_no": "Schedule A",
+    "title": "Schedule A - Rate Card (Per Trip, Rs.)",
+    "content": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause Schedule A - Schedule A - Rate Card (Per Trip, Rs.): Lane Vehicle Rate Delhi-Jaipur 14ft Eicher Rs. 7,800 Delhi-Jaipur 20ft Truck Rs. 10,550 Delhi-Jaipur 32ft MXL Rs. 15,250 Bengaluru-Chennai 14ft Eicher Rs. 9,700 Bengaluru-Chennai 20ft Truck Rs. 13,200 Bengaluru-Chennai 32ft MXL Rs. 19,100 Pune-Mumbai 14ft Eicher Rs. 4,150 Pune-Mumbai 20ft Truck Rs. 5,650 Pune-Mumbai 32ft MXL Rs. 8,200 Hyderabad-Nagpur 14ft Eicher Rs. 13,900 Hyderabad-Nagpur 20ft Truck Rs. 18,850 Hyderabad-Nagpur 32ft MXL Rs. 27,300"
+  }
+]

@@ -1,0 +1,327 @@
+{
+  "filter=on semantic=on": {
+    "n": 144,
+    "hit@1": 0.931,
+    "hit@3": 0.993,
+    "per_error": {
+      "E1": [
+        12,
+        18,
+        18
+      ],
+      "E2": [
+        16,
+        18,
+        18
+      ],
+      "E3": [
+        18,
+        18,
+        18
+      ],
+      "E4": [
+        16,
+        17,
+        18
+      ],
+      "E5": [
+        18,
+        18,
+        18
+      ],
+      "E6": [
+        18,
+        18,
+        18
+      ],
+      "E7": [
+        18,
+        18,
+        18
+      ],
+      "E8": [
+        18,
+        18,
+        18
+      ]
+    },
+    "misses": [
+      [
+        "E4",
+        "V03",
+        "carrier billed the same trip twice",
+        [
+          "CT-V03-2026 Clause 3 (Fuel Surcharge)",
+          "CT-V03-2026 Clause 4 (Late Delivery Penalty)",
+          "CT-V03-2026 Clause 8 (Payment Terms)"
+        ]
+      ]
+    ]
+  },
+  "filter=on semantic=off": {
+    "n": 144,
+    "hit@1": 0.917,
+    "hit@3": 0.986,
+    "per_error": {
+      "E1": [
+        13,
+        16,
+        18
+      ],
+      "E2": [
+        12,
+        18,
+        18
+      ],
+      "E3": [
+        18,
+        18,
+        18
+      ],
+      "E4": [
+        18,
+        18,
+        18
+      ],
+      "E5": [
+        18,
+        18,
+        18
+      ],
+      "E6": [
+        17,
+        18,
+        18
+      ],
+      "E7": [
+        18,
+        18,
+        18
+      ],
+      "E8": [
+        18,
+        18,
+        18
+      ]
+    },
+    "misses": [
+      [
+        "E1",
+        "V01",
+        "freight rate on the invoice is higher than the agreed rate card",
+        [
+          "CT-V01-2026 Clause 6 (Taxes)",
+          "CT-V01-2026 Clause 4 (Late Delivery Penalty)",
+          "CT-V01-2026 Clause 3 (Fuel Surcharge)"
+        ]
+      ],
+      [
+        "E1",
+        "V03",
+        "freight rate on the invoice is higher than the agreed rate card",
+        [
+          "CT-V03-2026 Clause 3 (Fuel Surcharge)",
+          "CT-V03-2026 Clause 6 (Taxes)",
+          "CT-V03-2026 Clause 4 (Late Delivery Penalty)"
+        ]
+      ]
+    ]
+  },
+  "filter=off semantic=on": {
+    "n": 144,
+    "hit@1": 0.917,
+    "hit@3": 1.0,
+    "per_error": {
+      "E1": [
+        12,
+        18,
+        18
+      ],
+      "E2": [
+        18,
+        18,
+        18
+      ],
+      "E3": [
+        18,
+        18,
+        18
+      ],
+      "E4": [
+        12,
+        18,
+        18
+      ],
+      "E5": [
+        18,
+        18,
+        18
+      ],
+      "E6": [
+        18,
+        18,
+        18
+      ],
+      "E7": [
+        18,
+        18,
+        18
+      ],
+      "E8": [
+        18,
+        18,
+        18
+      ]
+    },
+    "misses": []
+  },
+  "filter=off semantic=off": {
+    "n": 144,
+    "hit@1": 0.806,
+    "hit@3": 0.917,
+    "per_error": {
+      "E1": [
+        15,
+        17,
+        18
+      ],
+      "E2": [
+        12,
+        15,
+        18
+      ],
+      "E3": [
+        12,
+        16,
+        18
+      ],
+      "E4": [
+        13,
+        14,
+        18
+      ],
+      "E5": [
+        15,
+        18,
+        18
+      ],
+      "E6": [
+        13,
+        16,
+        18
+      ],
+      "E7": [
+        18,
+        18,
+        18
+      ],
+      "E8": [
+        18,
+        18,
+        18
+      ]
+    },
+    "misses": [
+      [
+        "E1",
+        "V03",
+        "freight rate on the invoice is higher than the agreed rate card",
+        [
+          "CT-V03-2026 Clause 3 (Fuel Surcharge)",
+          "CT-V03-2026 Clause 6 (Taxes)",
+          "CT-V03-2026 Clause 1 (Scope And Term)"
+        ]
+      ],
+      [
+        "E2",
+        "V03",
+        "billed more trips than were delivered against the PO",
+        [
+          "CT-V03-2026 Clause 1 (Scope And Term)",
+          "CT-V03-2026 Clause 10 (Disputes)",
+          "CT-V03-2026 Clause 4 (Late Delivery Penalty)"
+        ]
+      ],
+      [
+        "E2",
+        "V04",
+        "billed more trips than were delivered against the PO",
+        [
+          "CT-V04-2026 Clause 2 (Rates)",
+          "CT-V04-2026 Clause 1 (Scope And Term)",
+          "CT-V04-2026 Clause 4 (Late Delivery Penalty)"
+        ]
+      ],
+      [
+        "E2",
+        "V06",
+        "billed more trips than were delivered against the PO",
+        [
+          "CT-V06-2026 Clause 2 (Rates)",
+          "CT-V06-2026 Clause 8 (Payment Terms)",
+          "CT-V06-2026 Clause 1 (Scope And Term)"
+        ]
+      ],
+      [
+        "E3",
+        "V02",
+        "GST charged at the wrong percentage on the invoice",
+        [
+          "CT-V02-2026 Clause 2 (Rates)",
+          "CT-V02-2026 Clause 10 (Disputes)",
+          "CT-V02-2026 Clause 9 (Duplicate Invoices)"
+        ]
+      ],
+      [
+        "E3",
+        "V05",
+        "GST charged at the wrong percentage on the invoice",
+        [
+          "CT-V05-2026 Clause 8 (Payment Terms)",
+          "CT-V01-2026 Clause 6 (Taxes)",
+          "CT-V05-2026 Clause 3 (Fuel Surcharge)"
+        ]
+      ],
+      [
+        "E4",
+        "V01",
+        "carrier billed the same trip twice",
+        [
+          "CT-V01-2026 Clause 2 (Rates)",
+          "CT-V01-2026 Clause Schedule A (Schedule A - Rate Card (Per Trip, Rs.))",
+          "CT-V01-2026 Clause 1 (Scope And Term)"
+        ]
+      ],
+      [
+        "E4",
+        "V03",
+        "carrier billed the same trip twice",
+        [
+          "CT-V03-2026 Clause 1 (Scope And Term)",
+          "CT-V03-2026 Clause Schedule A (Schedule A - Rate Card (Per Trip, Rs.))",
+          "CT-V03-2026 Clause 3 (Fuel Surcharge)"
+        ]
+      ],
+      [
+        "E4",
+        "V04",
+        "carrier billed the same trip twice",
+        [
+          "CT-V04-2026 Clause 2 (Rates)",
+          "CT-V04-2026 Clause 3 (Fuel Surcharge)",
+          "CT-V04-2026 Clause Schedule A (Schedule A - Rate Card (Per Trip, Rs.))"
+        ]
+      ],
+      [
+        "E4",
+        "V06",
+        "carrier billed the same trip twice",
+        [
+          "CT-V06-2026 Clause 2 (Rates)",
+          "CT-V06-2026 Clause 1 (Scope And Term)",
+          "CT-V06-2026 Clause 3 (Fuel Surcharge)"
+        ]
+      ]
+    ]
+  }
+}
