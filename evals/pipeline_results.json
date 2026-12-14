@@ -1,0 +1,93 @@
+[
+  {
+    "invoice_id": "INV-002",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 110222.33,
+      "needs_human": false,
+      "summary": "The invoice is adjusted due to a late delivery penalty as per contract terms, deducting 1% of freight charges for one day late delivery. The auditor concurs with the validator on the adjustment required.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "Deduct 1% of freight charges due to 1 day late delivery as per contract terms, but not credited on the invoice initially.",
+          "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-002",
+      "decision": "ADJUST",
+      "payable_amount": 110222.33,
+      "needs_human": false,
+      "summary": "The invoice is adjusted due to a late delivery penalty as per contract terms, deducting 1% of freight charges for one day late delivery. The auditor concurs with the validator on the adjustment required.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "Deduct 1% of freight charges due to 1 day late delivery as per contract terms, but not credited on the invoice initially.",
+          "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-002",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0002",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E5",
+          "detail": "1 day(s) late; credit due 1% of freight = 902.50, credit on invoice 0.00"
+        }
+      ],
+      "billed_total": 111287.28,
+      "corrected_total": 110222.33,
+      "payable_amount": 110222.33,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-002",
+      "clause_checks": [
+        {
+          "code": "E5",
+          "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)",
+          "clause_text": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 1.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E5"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-002"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-002"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "late delivery penalty credit",
+            "vendor_id": "V02"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 63.5
+  }
+]
