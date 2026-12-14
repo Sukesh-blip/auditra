@@ -1,15 +1,106 @@
 [
   {
+    "invoice_id": "INV-001",
+    "final": {
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "The invoice is rejected because the purchase order PO-2026-0001 is closed. The invoice does not comply with the contract requirements regarding valid purchase orders.",
+      "adjustments": [
+        {
+          "code": "E8",
+          "explanation": "The purchase order PO-2026-0001 status is closed, invalidating the invoice submission.",
+          "citation": "CT-V01-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-001",
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "The invoice is rejected because the purchase order PO-2026-0001 is closed. The invoice does not comply with the contract requirements regarding valid purchase orders.",
+      "adjustments": [
+        {
+          "code": "E8",
+          "explanation": "The purchase order PO-2026-0001 status is closed, invalidating the invoice submission.",
+          "citation": "CT-V01-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-001",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0001",
+      "engine_decision": "REJECT",
+      "findings": [
+        {
+          "code": "E8",
+          "detail": "PO PO-2026-0001 status is CLOSED"
+        }
+      ],
+      "billed_total": 38401.63,
+      "corrected_total": null,
+      "payable_amount": 0.0,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-001",
+      "clause_checks": [
+        {
+          "code": "E8",
+          "citation": "CT-V01-2026 Clause 7 (Invoicing And Purchase Orders)",
+          "clause_text": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E8"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-001"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-001"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "purchase order closed expired invoicing",
+            "vendor_id": "V01"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 84.4
+  },
+  {
     "invoice_id": "INV-002",
     "final": {
       "decision": "ADJUST",
       "payable_amount": 110222.33,
       "needs_human": false,
-      "summary": "The invoice is adjusted due to a late delivery penalty as per contract terms, deducting 1% of freight charges for one day late delivery. The auditor concurs with the validator on the adjustment required.",
+      "summary": "The invoice is adjusted due to one day late delivery penalty as per contract terms. The payable amount reflects the 1% credit on freight charges for the delay.",
       "adjustments": [
         {
           "code": "E5",
-          "explanation": "Deduct 1% of freight charges due to 1 day late delivery as per contract terms, but not credited on the invoice initially.",
+          "explanation": "Apply 1% credit on freight charges due to one day late delivery as per contract clause requirement.",
           "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)"
         }
       ]
@@ -19,11 +110,11 @@
       "decision": "ADJUST",
       "payable_amount": 110222.33,
       "needs_human": false,
-      "summary": "The invoice is adjusted due to a late delivery penalty as per contract terms, deducting 1% of freight charges for one day late delivery. The auditor concurs with the validator on the adjustment required.",
+      "summary": "The invoice is adjusted due to one day late delivery penalty as per contract terms. The payable amount reflects the 1% credit on freight charges for the delay.",
       "adjustments": [
         {
           "code": "E5",
-          "explanation": "Deduct 1% of freight charges due to 1 day late delivery as per contract terms, but not credited on the invoice initially.",
+          "explanation": "Apply 1% credit on freight charges due to one day late delivery as per contract clause requirement.",
           "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)"
         }
       ]
@@ -88,6 +179,4105 @@
       ],
       "decision": []
     },
-    "seconds": 63.5
+    "seconds": 83.8
+  },
+  {
+    "invoice_id": "INV-003",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 41099.4,
+      "needs_human": false,
+      "summary": "Invoice matches all validations with no findings, concerns, or discrepancies noted.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-003",
+      "decision": "APPROVE",
+      "payable_amount": 41099.4,
+      "needs_human": false,
+      "summary": "Invoice matches all validations with no findings, concerns, or discrepancies noted.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-003",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0003",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 41099.4,
+      "corrected_total": 41099.4,
+      "payable_amount": 41099.4,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-003",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-003"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-003"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 73.1
+  },
+  {
+    "invoice_id": "INV-004",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 631643.38,
+      "needs_human": false,
+      "summary": "Invoice INV-004 from vendor V04 matches all validations with no findings or concerns.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-004",
+      "decision": "APPROVE",
+      "payable_amount": 631643.38,
+      "needs_human": false,
+      "summary": "Invoice INV-004 from vendor V04 matches all validations with no findings or concerns.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-004",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0004",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 631643.38,
+      "corrected_total": 631643.38,
+      "payable_amount": 631643.38,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-004",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-004"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-004"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 73.1
+  },
+  {
+    "invoice_id": "INV-005",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 225696.24,
+      "needs_human": false,
+      "summary": "The billed amount exceeds the chargeable hours based on delivery records and free hours allowed. Adjustment made to reflect the chargeable hours as per the contract clause on detention.",
+      "adjustments": [
+        {
+          "code": "E7",
+          "explanation": "The invoice was adjusted to charge only for hours beyond the free 6 hours allowed per trip, supported by delivery records.",
+          "citation": "CT-V05-2026 Clause 5 (Detention)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-005",
+      "decision": "ADJUST",
+      "payable_amount": 225696.24,
+      "needs_human": false,
+      "summary": "The billed amount exceeds the chargeable hours based on delivery records and free hours allowed. Adjustment made to reflect the chargeable hours as per the contract clause on detention.",
+      "adjustments": [
+        {
+          "code": "E7",
+          "explanation": "The invoice was adjusted to charge only for hours beyond the free 6 hours allowed per trip, supported by delivery records.",
+          "citation": "CT-V05-2026 Clause 5 (Detention)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-005",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0005",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E7",
+          "detail": "billed 7 hrs (2,100.00); delivery record 4 hrs, free 6 hrs; chargeable 0 hrs (0.00)"
+        }
+      ],
+      "billed_total": 228174.24,
+      "corrected_total": 225696.24,
+      "payable_amount": 225696.24,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-005",
+      "clause_checks": [
+        {
+          "code": "E7",
+          "citation": "CT-V05-2026 Clause 5 (Detention)",
+          "clause_text": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 5 - Detention: Buyer allows 6 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 300 per hour, supported by the delivery record. Detention within free hours is not chargeable.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E7"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-005"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-005"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "detention free hours",
+            "vendor_id": "V05"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 129.6
+  },
+  {
+    "invoice_id": "INV-006",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 99351.28,
+      "needs_human": false,
+      "summary": "The invoice has no findings or concerns and matches all validation criteria. No adjustments are necessary.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-006",
+      "decision": "APPROVE",
+      "payable_amount": 99351.28,
+      "needs_human": false,
+      "summary": "The invoice has no findings or concerns and matches all validation criteria. No adjustments are necessary.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-006",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0006",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 99351.28,
+      "corrected_total": 99351.28,
+      "payable_amount": 99351.28,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-006",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-006"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-006"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 118.0
+  },
+  {
+    "invoice_id": "INV-007",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 469564.48,
+      "needs_human": false,
+      "summary": "Invoice INV-007 has no findings or concerns, and the validator and auditor are in agreement with the payable amount and decision.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-007",
+      "decision": "APPROVE",
+      "payable_amount": 469564.48,
+      "needs_human": false,
+      "summary": "Invoice INV-007 has no findings or concerns, and the validator and auditor are in agreement with the payable amount and decision.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-007",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0007",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 469564.48,
+      "corrected_total": 469564.48,
+      "payable_amount": 469564.48,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-007",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-007"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-007"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 118.3
+  },
+  {
+    "invoice_id": "INV-008",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 201691.5,
+      "needs_human": false,
+      "summary": "The fuel surcharge billed at 10% exceeds the contract cap of 6%. The payable amount has been adjusted accordingly.",
+      "adjustments": [
+        {
+          "code": "E6",
+          "explanation": "Billed fuel surcharge exceeds contract cap of 6%, only surcharge up to 6% is payable.",
+          "citation": "CT-V02-2026 Clause 3 (Fuel Surcharge)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-008",
+      "decision": "ADJUST",
+      "payable_amount": 201691.5,
+      "needs_human": false,
+      "summary": "The fuel surcharge billed at 10% exceeds the contract cap of 6%. The payable amount has been adjusted accordingly.",
+      "adjustments": [
+        {
+          "code": "E6",
+          "explanation": "Billed fuel surcharge exceeds contract cap of 6%, only surcharge up to 6% is payable.",
+          "citation": "CT-V02-2026 Clause 3 (Fuel Surcharge)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-008",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0008",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E6",
+          "detail": "billed fuel surcharge 10% exceeds contract cap 6%"
+        }
+      ],
+      "billed_total": 209302.5,
+      "corrected_total": 201691.5,
+      "payable_amount": 201691.5,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-008",
+      "clause_checks": [
+        {
+          "code": "E6",
+          "citation": "CT-V02-2026 Clause 3 (Fuel Surcharge)",
+          "clause_text": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 6.0% of freight charges for the invoice. Any surcharge above this cap is not payable.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E6"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-008"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-008"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "fuel surcharge cap",
+            "vendor_id": "V02"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 122.0
+  },
+  {
+    "invoice_id": "INV-009",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 132414.88,
+      "needs_human": false,
+      "summary": "Invoice INV-009 meets all criteria with no findings or concerns. The payable amount matches the billed total as validated.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-009",
+      "decision": "APPROVE",
+      "payable_amount": 132414.88,
+      "needs_human": false,
+      "summary": "Invoice INV-009 meets all criteria with no findings or concerns. The payable amount matches the billed total as validated.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-009",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0009",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 132414.88,
+      "corrected_total": 132414.88,
+      "payable_amount": 132414.88,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-009",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-009"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-009"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 65.8
+  },
+  {
+    "invoice_id": "INV-010",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 248890.32,
+      "needs_human": false,
+      "summary": "The billed fuel surcharge at 12% exceeds the contract cap of 8%, requiring adjustment. The auditor validates the contract clause limiting the payable fuel surcharge to 8%.",
+      "adjustments": [
+        {
+          "code": "E6",
+          "explanation": "Adjusted payable amount to reflect the fuel surcharge capped at 8%, as the billed 12% exceeds the contract limit.",
+          "citation": "CT-V04-2026 Clause 3 (Fuel Surcharge)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-010",
+      "decision": "ADJUST",
+      "payable_amount": 248890.32,
+      "needs_human": false,
+      "summary": "The billed fuel surcharge at 12% exceeds the contract cap of 8%, requiring adjustment. The auditor validates the contract clause limiting the payable fuel surcharge to 8%.",
+      "adjustments": [
+        {
+          "code": "E6",
+          "explanation": "Adjusted payable amount to reflect the fuel surcharge capped at 8%, as the billed 12% exceeds the contract limit.",
+          "citation": "CT-V04-2026 Clause 3 (Fuel Surcharge)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-010",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0010",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E6",
+          "detail": "billed fuel surcharge 12% exceeds contract cap 8%"
+        }
+      ],
+      "billed_total": 258108.48,
+      "corrected_total": 248890.32,
+      "payable_amount": 248890.32,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-010",
+      "clause_checks": [
+        {
+          "code": "E6",
+          "citation": "CT-V04-2026 Clause 3 (Fuel Surcharge)",
+          "clause_text": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 8.0% of freight charges for the invoice. Any surcharge above this cap is not payable.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E6"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-010"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-010"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "fuel surcharge cap",
+            "vendor_id": "V04"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 74.7
+  },
+  {
+    "invoice_id": "INV-011",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 171510.64,
+      "needs_human": false,
+      "summary": "Invoice INV-011 is approved with no findings or concerns and matches the payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-011",
+      "decision": "APPROVE",
+      "payable_amount": 171510.64,
+      "needs_human": false,
+      "summary": "Invoice INV-011 is approved with no findings or concerns and matches the payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-011",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0011",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 171510.64,
+      "corrected_total": 171510.64,
+      "payable_amount": 171510.64,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-011",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-011"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-011"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 63.2
+  },
+  {
+    "invoice_id": "INV-012",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 28716.48,
+      "needs_human": false,
+      "summary": "Invoice meets all validation checks with no findings or concerns. The payable amount matches the billed total as confirmed by both validator and contract auditor.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-012",
+      "decision": "APPROVE",
+      "payable_amount": 28716.48,
+      "needs_human": false,
+      "summary": "Invoice meets all validation checks with no findings or concerns. The payable amount matches the billed total as confirmed by both validator and contract auditor.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-012",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0012",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 28716.48,
+      "corrected_total": 28716.48,
+      "payable_amount": 28716.48,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-012",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-012"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-012"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 61.9
+  },
+  {
+    "invoice_id": "INV-013",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 199432.98,
+      "needs_human": false,
+      "summary": "Invoice meets all contract requirements with no findings or concerns. Payment can be approved as billed.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-013",
+      "decision": "APPROVE",
+      "payable_amount": 199432.98,
+      "needs_human": false,
+      "summary": "Invoice meets all contract requirements with no findings or concerns. Payment can be approved as billed.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-013",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0013",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 199432.98,
+      "corrected_total": 199432.98,
+      "payable_amount": 199432.98,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-013",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-013"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-013"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 76.7
+  },
+  {
+    "invoice_id": "INV-014",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 147658.42,
+      "needs_human": true,
+      "summary": "Invoice billing aligns with contract allowance for free detention hours. Despite absence of findings, vendor concerns require human review.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-014",
+      "decision": "APPROVE",
+      "payable_amount": 147658.42,
+      "needs_human": true,
+      "summary": "Invoice billing aligns with contract allowance for free detention hours. Despite absence of findings, vendor concerns require human review.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-014",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0014",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 147658.42,
+      "corrected_total": 147658.42,
+      "payable_amount": 147658.42,
+      "concerns": [
+        "Invoice detention charges billed for 4 hours, but delivery record shows 10 detention hours; however, vendor terms allow 6 free detention hours and the billed detention amount matches 4 hours beyond free limit, so no discrepancy found."
+      ]
+    },
+    "auditor": {
+      "invoice_id": "INV-014",
+      "clause_checks": [
+        {
+          "code": "E7",
+          "citation": "Detention free hours clause",
+          "clause_text": "Vendor shall allow up to 6 free detention hours per delivery. Detention charges are payable only for hours exceeding this free allowance as per agreed rates.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-014"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-014"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 76.0
+  },
+  {
+    "invoice_id": "INV-015",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 345657.4,
+      "needs_human": false,
+      "summary": "Invoice INV-015 has no findings or concerns and matches the validator's approved payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-015",
+      "decision": "APPROVE",
+      "payable_amount": 345657.4,
+      "needs_human": false,
+      "summary": "Invoice INV-015 has no findings or concerns and matches the validator's approved payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-015",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0015",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 345657.4,
+      "corrected_total": 345657.4,
+      "payable_amount": 345657.4,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-015",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-015"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-015"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 93.0
+  },
+  {
+    "invoice_id": "INV-016",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 171930.72,
+      "needs_human": false,
+      "summary": "Invoice INV-016 has no findings or concerns and matches the Validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-016",
+      "decision": "APPROVE",
+      "payable_amount": 171930.72,
+      "needs_human": false,
+      "summary": "Invoice INV-016 has no findings or concerns and matches the Validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-016",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0016",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 171930.72,
+      "corrected_total": 171930.72,
+      "payable_amount": 171930.72,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-016",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-016"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-016"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 89.8
+  },
+  {
+    "invoice_id": "INV-017",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 247618.57,
+      "needs_human": false,
+      "summary": "Invoice meets all contract requirements and validator's assessment with no findings.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-017",
+      "decision": "APPROVE",
+      "payable_amount": 247618.57,
+      "needs_human": false,
+      "summary": "Invoice meets all contract requirements and validator's assessment with no findings.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-017",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0017",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 247618.57,
+      "corrected_total": 247618.57,
+      "payable_amount": 247618.57,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-017",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-017"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-017"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 64.6
+  },
+  {
+    "invoice_id": "INV-018",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 103637.04,
+      "needs_human": false,
+      "summary": "Invoice INV-018 has no findings or concerns and matches all contract requirements. The payable amount is confirmed as 103637.04.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-018",
+      "decision": "APPROVE",
+      "payable_amount": 103637.04,
+      "needs_human": false,
+      "summary": "Invoice INV-018 has no findings or concerns and matches all contract requirements. The payable amount is confirmed as 103637.04.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-018",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0018",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 103637.04,
+      "corrected_total": 103637.04,
+      "payable_amount": 103637.04,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-018",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-018"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-018"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 70.4
+  },
+  {
+    "invoice_id": "INV-019",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 171671.71,
+      "needs_human": false,
+      "summary": "Invoice meets all conditions with no findings or concerns. Payment amount matches the validated total.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-019",
+      "decision": "APPROVE",
+      "payable_amount": 171671.71,
+      "needs_human": false,
+      "summary": "Invoice meets all conditions with no findings or concerns. Payment amount matches the validated total.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-019",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0019",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 171671.71,
+      "corrected_total": 171671.71,
+      "payable_amount": 171671.71,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-019",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-019"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-019"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 55.2
+  },
+  {
+    "invoice_id": "INV-020",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 105067.2,
+      "needs_human": false,
+      "summary": "The invoice fuel surcharge exceeds the contract cap of 6%. The payable amount is adjusted accordingly to comply with contract terms.",
+      "adjustments": [
+        {
+          "code": "E6",
+          "explanation": "Fuel surcharge billed at 9% exceeds the contract cap of 6%, so the surcharge must be reduced.",
+          "citation": "CT-V02-2026 Clause 3 (Fuel Surcharge)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-020",
+      "decision": "ADJUST",
+      "payable_amount": 105067.2,
+      "needs_human": false,
+      "summary": "The invoice fuel surcharge exceeds the contract cap of 6%. The payable amount is adjusted accordingly to comply with contract terms.",
+      "adjustments": [
+        {
+          "code": "E6",
+          "explanation": "Fuel surcharge billed at 9% exceeds the contract cap of 6%, so the surcharge must be reduced.",
+          "citation": "CT-V02-2026 Clause 3 (Fuel Surcharge)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-020",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0020",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E6",
+          "detail": "billed fuel surcharge 9% exceeds contract cap 6%"
+        }
+      ],
+      "billed_total": 108040.8,
+      "corrected_total": 105067.2,
+      "payable_amount": 105067.2,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-020",
+      "clause_checks": [
+        {
+          "code": "E6",
+          "citation": "CT-V02-2026 Clause 3 (Fuel Surcharge)",
+          "clause_text": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 3 - Fuel Surcharge: Carrier may charge a fuel surcharge on freight charges not exceeding 6.0% of freight charges for the invoice. Any surcharge above this cap is not payable.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E6"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-020"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-020"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "fuel surcharge cap",
+            "vendor_id": "V02"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 61.3
+  },
+  {
+    "invoice_id": "INV-021",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 240388.13,
+      "needs_human": false,
+      "summary": "The billed hours exceeded the chargeable hours as per the free detention hours policy, resulting in an adjusted payable amount. The adjustment is supported by the contract clause and delivery records.",
+      "adjustments": [
+        {
+          "code": "E7",
+          "explanation": "Adjusted billed hours from 4 to 0 payable hours based on delivery record and free 8 hours detention allowance.",
+          "citation": "CT-V03-2026 Clause 5 (Detention)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-021",
+      "decision": "ADJUST",
+      "payable_amount": 240388.13,
+      "needs_human": false,
+      "summary": "The billed hours exceeded the chargeable hours as per the free detention hours policy, resulting in an adjusted payable amount. The adjustment is supported by the contract clause and delivery records.",
+      "adjustments": [
+        {
+          "code": "E7",
+          "explanation": "Adjusted billed hours from 4 to 0 payable hours based on delivery record and free 8 hours detention allowance.",
+          "citation": "CT-V03-2026 Clause 5 (Detention)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-021",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0021",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E7",
+          "detail": "billed 4 hrs (1,600.00); delivery record 3 hrs, free 8 hrs; chargeable 0 hrs (0.00)"
+        }
+      ],
+      "billed_total": 242276.13,
+      "corrected_total": 240388.13,
+      "payable_amount": 240388.13,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-021",
+      "clause_checks": [
+        {
+          "code": "E7",
+          "citation": "CT-V03-2026 Clause 5 (Detention)",
+          "clause_text": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 5 - Detention: Buyer allows 8 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 400 per hour, supported by the delivery record. Detention within free hours is not chargeable.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E7"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-021"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-021"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "detention free hours",
+            "vendor_id": "V03"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 60.3
+  },
+  {
+    "invoice_id": "INV-022",
+    "final": {
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "The invoice date is outside the PO validity period, which supports rejection. All findings are supported by contract clauses and there are no unmatched codes.",
+      "adjustments": [
+        {
+          "code": "E8",
+          "explanation": "Invoice date 2026-10-21 is outside the PO validity period of 2026-10-04 to 2026-10-13, violating Clause 7 requirements.",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-022",
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "The invoice date is outside the PO validity period, which supports rejection. All findings are supported by contract clauses and there are no unmatched codes.",
+      "adjustments": [
+        {
+          "code": "E8",
+          "explanation": "Invoice date 2026-10-21 is outside the PO validity period of 2026-10-04 to 2026-10-13, violating Clause 7 requirements.",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-022",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0022",
+      "engine_decision": "REJECT",
+      "findings": [
+        {
+          "code": "E8",
+          "detail": "invoice date 2026-10-21 outside PO validity 2026-10-04 to 2026-10-13"
+        }
+      ],
+      "billed_total": 254153.12,
+      "corrected_total": null,
+      "payable_amount": 0.0,
+      "concerns": [
+        "Invoice date 2026-10-21 is after PO validity end date 2026-10-13 which is consistent with the rejection reason."
+      ]
+    },
+    "auditor": {
+      "invoice_id": "INV-022",
+      "clause_checks": [
+        {
+          "code": "E8",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)",
+          "clause_text": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E8"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-022"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-022"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "purchase order closed expired invoicing",
+            "vendor_id": "V04"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 65.1
+  },
+  {
+    "invoice_id": "INV-023",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 204696.96,
+      "needs_human": false,
+      "summary": "Invoice INV-023 is approved with no findings or concerns. All amounts match the validator's review.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-023",
+      "decision": "APPROVE",
+      "payable_amount": 204696.96,
+      "needs_human": false,
+      "summary": "Invoice INV-023 is approved with no findings or concerns. All amounts match the validator's review.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-023",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0023",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 204696.96,
+      "corrected_total": 204696.96,
+      "payable_amount": 204696.96,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-023",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-023"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-023"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 51.2
+  },
+  {
+    "invoice_id": "INV-024",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 80216.4,
+      "needs_human": false,
+      "summary": "Invoice INV-024 has no findings or concerns and matches all validation criteria for approval.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-024",
+      "decision": "APPROVE",
+      "payable_amount": 80216.4,
+      "needs_human": false,
+      "summary": "Invoice INV-024 has no findings or concerns and matches all validation criteria for approval.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-024",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0024",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 80216.4,
+      "corrected_total": 80216.4,
+      "payable_amount": 80216.4,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-024",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-024"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-024"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 57.1
+  },
+  {
+    "invoice_id": "INV-025",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 213634.57,
+      "needs_human": false,
+      "summary": "The billed rate for line 1 exceeds the contract rate, requiring an adjustment. All findings have supporting clauses and no concerns were raised by the validator.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate of 26,708.00 exceeds the contracted rate of 24,750.00, necessitating an adjustment to align with the contract terms.",
+          "citation": "CT-V01-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-025",
+      "decision": "ADJUST",
+      "payable_amount": 213634.57,
+      "needs_human": false,
+      "summary": "The billed rate for line 1 exceeds the contract rate, requiring an adjustment. All findings have supporting clauses and no concerns were raised by the validator.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate of 26,708.00 exceeds the contracted rate of 24,750.00, necessitating an adjustment to align with the contract terms.",
+          "citation": "CT-V01-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-025",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0025",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E1",
+          "detail": "line 1: billed rate 26,708.00, PO/contract rate 24,750.00"
+        }
+      ],
+      "billed_total": 230535.44,
+      "corrected_total": 213634.57,
+      "payable_amount": 213634.57,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-025",
+      "clause_checks": [
+        {
+          "code": "E1",
+          "citation": "CT-V01-2026 Clause 2 (Rates)",
+          "clause_text": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E1"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-025"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-025"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "rates rate card",
+            "vendor_id": "V01"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 64.1
+  },
+  {
+    "invoice_id": "INV-026",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 218628.63,
+      "needs_human": false,
+      "summary": "The invoice is adjusted as the billed detention hours exceed the free hours allowed, with no chargeable hours supported by delivery records. All findings are supported by contract clause checks with no concerns raised.",
+      "adjustments": [
+        {
+          "code": "E7",
+          "explanation": "Adjustment made for billing 6 detention hours which are within the 6 free hours allowed and thus not chargeable, as per delivery records.",
+          "citation": "CT-V02-2026 Clause 5 (Detention)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-026",
+      "decision": "ADJUST",
+      "payable_amount": 218628.63,
+      "needs_human": false,
+      "summary": "The invoice is adjusted as the billed detention hours exceed the free hours allowed, with no chargeable hours supported by delivery records. All findings are supported by contract clause checks with no concerns raised.",
+      "adjustments": [
+        {
+          "code": "E7",
+          "explanation": "Adjustment made for billing 6 detention hours which are within the 6 free hours allowed and thus not chargeable, as per delivery records.",
+          "citation": "CT-V02-2026 Clause 5 (Detention)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-026",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0026",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E7",
+          "detail": "billed 6 hrs (2,100.00); delivery record 0 hrs, free 6 hrs; chargeable 0 hrs (0.00)"
+        }
+      ],
+      "billed_total": 221106.63,
+      "corrected_total": 218628.63,
+      "payable_amount": 218628.63,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-026",
+      "clause_checks": [
+        {
+          "code": "E7",
+          "citation": "CT-V02-2026 Clause 5 (Detention)",
+          "clause_text": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 5 - Detention: Buyer allows 6 free hours for loading/unloading per trip. Detention beyond the free hours is chargeable at Rs. 350 per hour, supported by the delivery record. Detention within free hours is not chargeable.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E7"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-026"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-026"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "detention free hours",
+            "vendor_id": "V02"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 67.1
+  },
+  {
+    "invoice_id": "INV-027",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 219187.36,
+      "needs_human": false,
+      "summary": "The billed rate exceeded the PO/contract rate, justifying an adjustment. The contract clause supports the finding and the adjustment amount.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate of 22,499.00 exceeds the contract rate of 21,400.00, requiring adjustment to the contract rate.",
+          "citation": "CT-V03-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-027",
+      "decision": "ADJUST",
+      "payable_amount": 219187.36,
+      "needs_human": false,
+      "summary": "The billed rate exceeded the PO/contract rate, justifying an adjustment. The contract clause supports the finding and the adjustment amount.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate of 22,499.00 exceeds the contract rate of 21,400.00, requiring adjustment to the contract rate.",
+          "citation": "CT-V03-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-027",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0027",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E1",
+          "detail": "line 1: billed rate 22,499.00, PO/contract rate 21,400.00"
+        }
+      ],
+      "billed_total": 230443.76,
+      "corrected_total": 219187.36,
+      "payable_amount": 219187.36,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-027",
+      "clause_checks": [
+        {
+          "code": "E1",
+          "citation": "CT-V03-2026 Clause 2 (Rates)",
+          "clause_text": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E1"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-027"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-027"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "rates rate card",
+            "vendor_id": "V03"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 67.1
+  },
+  {
+    "invoice_id": "INV-028",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 34607.04,
+      "needs_human": false,
+      "summary": "The invoice meets all contract requirements with no findings or concerns identified by the Validator or Auditor.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-028",
+      "decision": "APPROVE",
+      "payable_amount": 34607.04,
+      "needs_human": false,
+      "summary": "The invoice meets all contract requirements with no findings or concerns identified by the Validator or Auditor.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-028",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0028",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 34607.04,
+      "corrected_total": 34607.04,
+      "payable_amount": 34607.04,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-028",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-028"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-028"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 59.5
+  },
+  {
+    "invoice_id": "INV-029",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 281996.4,
+      "needs_human": false,
+      "summary": "Invoice INV-029 has no findings or concerns and matches validator decisions with no clause checks needed.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-029",
+      "decision": "APPROVE",
+      "payable_amount": 281996.4,
+      "needs_human": false,
+      "summary": "Invoice INV-029 has no findings or concerns and matches validator decisions with no clause checks needed.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-029",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0029",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 281996.4,
+      "corrected_total": 281996.4,
+      "payable_amount": 281996.4,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-029",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-029"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-029"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 60.0
+  },
+  {
+    "invoice_id": "INV-030",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 67904.28,
+      "needs_human": false,
+      "summary": "The invoice was adjusted due to a late delivery penalty of 4% on freight charges, which was not credited on the invoice. The contract clause supports this finding and the adjustment was applied accordingly.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "Applied a 4% late delivery penalty credit for 4 days late, totaling 2,224.00, as not credited on the invoice.",
+          "citation": "CT-V06-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-030",
+      "decision": "ADJUST",
+      "payable_amount": 67904.28,
+      "needs_human": false,
+      "summary": "The invoice was adjusted due to a late delivery penalty of 4% on freight charges, which was not credited on the invoice. The contract clause supports this finding and the adjustment was applied accordingly.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "Applied a 4% late delivery penalty credit for 4 days late, totaling 2,224.00, as not credited on the invoice.",
+          "citation": "CT-V06-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-030",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0030",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E5",
+          "detail": "4 day(s) late; credit due 4% of freight = 2,224.00, credit on invoice 0.00"
+        }
+      ],
+      "billed_total": 70528.6,
+      "corrected_total": 67904.28,
+      "payable_amount": 67904.28,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-030",
+      "clause_checks": [
+        {
+          "code": "E5",
+          "citation": "CT-V06-2026 Clause 4 (Late Delivery Penalty)",
+          "clause_text": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 1.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E5"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-030"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-030"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "late delivery penalty credit",
+            "vendor_id": "V06"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 61.0
+  },
+  {
+    "invoice_id": "INV-031",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 71704.76,
+      "needs_human": false,
+      "summary": "The billed GST tax at 12% is incorrect as per contract terms specifying 18%. Adjustment is made to correct GST to 18% as per contract.",
+      "adjustments": [
+        {
+          "code": "E3",
+          "explanation": "GST billed at 12% instead of 18% required by contract; corrected to 18%.",
+          "citation": "CT-V01-2026 Clause 6 (Taxes)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-031",
+      "decision": "ADJUST",
+      "payable_amount": 71704.76,
+      "needs_human": false,
+      "summary": "The billed GST tax at 12% is incorrect as per contract terms specifying 18%. Adjustment is made to correct GST to 18% as per contract.",
+      "adjustments": [
+        {
+          "code": "E3",
+          "explanation": "GST billed at 12% instead of 18% required by contract; corrected to 18%.",
+          "citation": "CT-V01-2026 Clause 6 (Taxes)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-031",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0031",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E3",
+          "detail": "billed tax 7,292.01 is 12.0% of subtotal; contract GST is 18%"
+        }
+      ],
+      "billed_total": 68058.76,
+      "corrected_total": 71704.76,
+      "payable_amount": 71704.76,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-031",
+      "clause_checks": [
+        {
+          "code": "E3",
+          "citation": "CT-V01-2026 Clause 6 (Taxes)",
+          "clause_text": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E3"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-031"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-031"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "GST taxes",
+            "vendor_id": "V01"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 65.9
+  },
+  {
+    "invoice_id": "INV-032",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 49347.6,
+      "needs_human": false,
+      "summary": "The billed GST rate of 28% is incorrect and does not comply with the contract rate of 18%. The payable amount has been adjusted accordingly.",
+      "adjustments": [
+        {
+          "code": "E3",
+          "explanation": "The invoice billed GST at 28%, however, the contract specifies a GST rate of 18%, so the GST amount was adjusted to match the contract rate.",
+          "citation": "CT-V02-2026 Clause 6 (Taxes)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-032",
+      "decision": "ADJUST",
+      "payable_amount": 49347.6,
+      "needs_human": false,
+      "summary": "The billed GST rate of 28% is incorrect and does not comply with the contract rate of 18%. The payable amount has been adjusted accordingly.",
+      "adjustments": [
+        {
+          "code": "E3",
+          "explanation": "The invoice billed GST at 28%, however, the contract specifies a GST rate of 18%, so the GST amount was adjusted to match the contract rate.",
+          "citation": "CT-V02-2026 Clause 6 (Taxes)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-032",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0032",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E3",
+          "detail": "billed tax 11,709.60 is 28.0% of subtotal; contract GST is 18%"
+        }
+      ],
+      "billed_total": 53529.6,
+      "corrected_total": 49347.6,
+      "payable_amount": 49347.6,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-032",
+      "clause_checks": [
+        {
+          "code": "E3",
+          "citation": "CT-V02-2026 Clause 6 (Taxes)",
+          "clause_text": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E3"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-032"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-032"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "GST taxes",
+            "vendor_id": "V02"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 65.1
+  },
+  {
+    "invoice_id": "INV-033",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 306195.84,
+      "needs_human": false,
+      "summary": "The billed rate exceeded the contract rate as per Clause 2, necessitating an adjustment to the payable amount. No additional concerns or discrepancies were found.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate of 34,138.00 exceeds the PO/contract rate of 31,800.00 and must be adjusted to the contractually agreed rate as stipulated in the contract.",
+          "citation": "CT-V03-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-033",
+      "decision": "ADJUST",
+      "payable_amount": 306195.84,
+      "needs_human": false,
+      "summary": "The billed rate exceeded the contract rate as per Clause 2, necessitating an adjustment to the payable amount. No additional concerns or discrepancies were found.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate of 34,138.00 exceeds the PO/contract rate of 31,800.00 and must be adjusted to the contractually agreed rate as stipulated in the contract.",
+          "citation": "CT-V03-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-033",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0033",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E1",
+          "detail": "line 1: billed rate 34,138.00, PO/contract rate 31,800.00"
+        }
+      ],
+      "billed_total": 328707.97,
+      "corrected_total": 306195.84,
+      "payable_amount": 306195.84,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-033",
+      "clause_checks": [
+        {
+          "code": "E1",
+          "citation": "CT-V03-2026 Clause 2 (Rates)",
+          "clause_text": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E1"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-033"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-033"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "rates rate card",
+            "vendor_id": "V03"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 63.2
+  },
+  {
+    "invoice_id": "INV-034",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 176277.84,
+      "needs_human": false,
+      "summary": "The billed quantity exceeds the PO quantity, so the payable amount is adjusted to match the delivered PO quantity. The finding is supported by the contract clause.",
+      "adjustments": [
+        {
+          "code": "E2",
+          "explanation": "Billed quantity of 5 exceeds the PO quantity and delivered quantity of 3; payable amount adjusted to reflect only 3 units as allowed.",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-034",
+      "decision": "ADJUST",
+      "payable_amount": 176277.84,
+      "needs_human": false,
+      "summary": "The billed quantity exceeds the PO quantity, so the payable amount is adjusted to match the delivered PO quantity. The finding is supported by the contract clause.",
+      "adjustments": [
+        {
+          "code": "E2",
+          "explanation": "Billed quantity of 5 exceeds the PO quantity and delivered quantity of 3; payable amount adjusted to reflect only 3 units as allowed.",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-034",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0034",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E2",
+          "detail": "line 1: billed qty 5, PO qty 3, delivered 3; allowed 3"
+        }
+      ],
+      "billed_total": 224330.98,
+      "corrected_total": 176277.84,
+      "payable_amount": 176277.84,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-034",
+      "clause_checks": [
+        {
+          "code": "E2",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)",
+          "clause_text": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E2"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-034"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-034"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "quantity purchase order invoicing",
+            "vendor_id": "V04"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 58.8
+  },
+  {
+    "invoice_id": "INV-035",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 53896.5,
+      "needs_human": false,
+      "summary": "The invoice quantity exceeded the PO quantity and delivered quantity, necessitating an adjustment to the allowable amount. The contract clause supports the adjustment.",
+      "adjustments": [
+        {
+          "code": "E2",
+          "explanation": "Adjusted the billed quantity from 4 to 3 as invoiced quantity exceeded the PO and delivered quantity.",
+          "citation": "CT-V05-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-035",
+      "decision": "ADJUST",
+      "payable_amount": 53896.5,
+      "needs_human": false,
+      "summary": "The invoice quantity exceeded the PO quantity and delivered quantity, necessitating an adjustment to the allowable amount. The contract clause supports the adjustment.",
+      "adjustments": [
+        {
+          "code": "E2",
+          "explanation": "Adjusted the billed quantity from 4 to 3 as invoiced quantity exceeded the PO and delivered quantity.",
+          "citation": "CT-V05-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-035",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0035",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E2",
+          "detail": "line 1: billed qty 4, PO qty 3, delivered 3; allowed 3"
+        }
+      ],
+      "billed_total": 71862.0,
+      "corrected_total": 53896.5,
+      "payable_amount": 53896.5,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-035",
+      "clause_checks": [
+        {
+          "code": "E2",
+          "citation": "CT-V05-2026 Clause 7 (Invoicing And Purchase Orders)",
+          "clause_text": "[V05 | Himalaya Carriers Pvt Ltd | CT-V05-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E2"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-035"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-035"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "quantity purchase order invoicing",
+            "vendor_id": "V05"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 61.6
+  },
+  {
+    "invoice_id": "INV-036",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 102440.52,
+      "needs_human": false,
+      "summary": "Validator approves the full billed amount with no findings or concerns. Contract auditor has no clause checks to influence the decision.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-036",
+      "decision": "APPROVE",
+      "payable_amount": 102440.52,
+      "needs_human": false,
+      "summary": "Validator approves the full billed amount with no findings or concerns. Contract auditor has no clause checks to influence the decision.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-036",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0036",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 102440.52,
+      "corrected_total": 102440.52,
+      "payable_amount": 102440.52,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-036",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-036"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-036"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 54.5
+  },
+  {
+    "invoice_id": "INV-037",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 139127.31,
+      "needs_human": false,
+      "summary": "Invoice is adjusted due to a late delivery penalty credit of 4% of freight charges which was not credited on the invoice. Adjustment complies with contract clause on late delivery penalty.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "Applied 4% credit of freight charges due to 2 days late delivery as per contract requirements, but credit was not reflected on the invoice.",
+          "citation": "CT-V01-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-037",
+      "decision": "ADJUST",
+      "payable_amount": 139127.31,
+      "needs_human": false,
+      "summary": "Invoice is adjusted due to a late delivery penalty credit of 4% of freight charges which was not credited on the invoice. Adjustment complies with contract clause on late delivery penalty.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "Applied 4% credit of freight charges due to 2 days late delivery as per contract requirements, but credit was not reflected on the invoice.",
+          "citation": "CT-V01-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-037",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0037",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E5",
+          "detail": "2 day(s) late; credit due 4% of freight = 4,788.00, credit on invoice 0.00"
+        }
+      ],
+      "billed_total": 144777.15,
+      "corrected_total": 139127.31,
+      "payable_amount": 139127.31,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-037",
+      "clause_checks": [
+        {
+          "code": "E5",
+          "citation": "CT-V01-2026 Clause 4 (Late Delivery Penalty)",
+          "clause_text": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 2.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E5"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-037"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-037"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "late delivery penalty credit",
+            "vendor_id": "V01"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 60.5
+  },
+  {
+    "invoice_id": "INV-038",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 166829.87,
+      "needs_human": false,
+      "summary": "Invoice INV-038 has no findings or concerns and matches the validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-038",
+      "decision": "APPROVE",
+      "payable_amount": 166829.87,
+      "needs_human": false,
+      "summary": "Invoice INV-038 has no findings or concerns and matches the validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-038",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0038",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 166829.87,
+      "corrected_total": 166829.87,
+      "payable_amount": 166829.87,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-038",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-038"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-038"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 55.3
+  },
+  {
+    "invoice_id": "INV-039",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 108573.57,
+      "needs_human": false,
+      "summary": "Invoice passes all validations with no findings or concerns from either Validator or Auditor.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-039",
+      "decision": "APPROVE",
+      "payable_amount": 108573.57,
+      "needs_human": false,
+      "summary": "Invoice passes all validations with no findings or concerns from either Validator or Auditor.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-039",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0039",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 108573.57,
+      "corrected_total": 108573.57,
+      "payable_amount": 108573.57,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-039",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-039"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-039"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 56.4
+  },
+  {
+    "invoice_id": "INV-040",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 164199.36,
+      "needs_human": false,
+      "summary": "Invoice INV-040 has no findings or concerns, and all criteria are met for approval.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-040",
+      "decision": "APPROVE",
+      "payable_amount": 164199.36,
+      "needs_human": false,
+      "summary": "Invoice INV-040 has no findings or concerns, and all criteria are met for approval.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-040",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0040",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 164199.36,
+      "corrected_total": 164199.36,
+      "payable_amount": 164199.36,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-040",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-040"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-040"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 54.7
+  },
+  {
+    "invoice_id": "INV-041",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 73644.39,
+      "needs_human": false,
+      "summary": "Invoice matches validator expectations with no findings or concerns. No adjustments necessary.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-041",
+      "decision": "APPROVE",
+      "payable_amount": 73644.39,
+      "needs_human": false,
+      "summary": "Invoice matches validator expectations with no findings or concerns. No adjustments necessary.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-041",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0041",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 73644.39,
+      "corrected_total": 73644.39,
+      "payable_amount": 73644.39,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-041",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-041"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-041"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 53.9
+  },
+  {
+    "invoice_id": "INV-042",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 86067.73,
+      "needs_human": false,
+      "summary": "No findings or concerns were identified; the invoice is approved as submitted.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-042",
+      "decision": "APPROVE",
+      "payable_amount": 86067.73,
+      "needs_human": false,
+      "summary": "No findings or concerns were identified; the invoice is approved as submitted.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-042",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0042",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 86067.73,
+      "corrected_total": 86067.73,
+      "payable_amount": 86067.73,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-042",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-042"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-042"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 51.8
+  },
+  {
+    "invoice_id": "INV-043",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 78163.2,
+      "needs_human": false,
+      "summary": "The billed quantity exceeded the PO quantity and delivered quantity; adjustment to payable amount is appropriate based on clause review.",
+      "adjustments": [
+        {
+          "code": "E2",
+          "explanation": "Adjusted payable amount to reflect the allowed quantity of 8 units per PO and delivery, not the billed 10 units.",
+          "citation": "CT-V01-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-043",
+      "decision": "ADJUST",
+      "payable_amount": 78163.2,
+      "needs_human": false,
+      "summary": "The billed quantity exceeded the PO quantity and delivered quantity; adjustment to payable amount is appropriate based on clause review.",
+      "adjustments": [
+        {
+          "code": "E2",
+          "explanation": "Adjusted payable amount to reflect the allowed quantity of 8 units per PO and delivery, not the billed 10 units.",
+          "citation": "CT-V01-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-043",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0043",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E2",
+          "detail": "line 1: billed qty 10, PO qty 8, delivered 8; allowed 8"
+        }
+      ],
+      "billed_total": 97704.0,
+      "corrected_total": 78163.2,
+      "payable_amount": 78163.2,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-043",
+      "clause_checks": [
+        {
+          "code": "E2",
+          "citation": "CT-V01-2026 Clause 7 (Invoicing And Purchase Orders)",
+          "clause_text": "[V01 | Bharat Freightways Pvt Ltd | CT-V01-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E2"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-043"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-043"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "quantity purchase order invoicing",
+            "vendor_id": "V01"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 55.0
+  },
+  {
+    "invoice_id": "INV-044",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 23115.61,
+      "needs_human": false,
+      "summary": "The invoice requires adjustment due to a late delivery penalty correctly supported by contract clause CT-V02-2026 Clause 4. The validator's assessment matches the contract auditor's citation and findings.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "3 days late delivery results in a 3% credit on freight charges, which was not credited on the invoice as required.",
+          "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-044",
+      "decision": "ADJUST",
+      "payable_amount": 23115.61,
+      "needs_human": false,
+      "summary": "The invoice requires adjustment due to a late delivery penalty correctly supported by contract clause CT-V02-2026 Clause 4. The validator's assessment matches the contract auditor's citation and findings.",
+      "adjustments": [
+        {
+          "code": "E5",
+          "explanation": "3 days late delivery results in a 3% credit on freight charges, which was not credited on the invoice as required.",
+          "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-044",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0044",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E5",
+          "detail": "3 day(s) late; credit due 3% of freight = 579.00, credit on invoice 0.00"
+        }
+      ],
+      "billed_total": 23798.83,
+      "corrected_total": 23115.61,
+      "payable_amount": 23115.61,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-044",
+      "clause_checks": [
+        {
+          "code": "E5",
+          "citation": "CT-V02-2026 Clause 4 (Late Delivery Penalty)",
+          "clause_text": "[V02 | Deccan Roadlines Pvt Ltd | CT-V02-2026] Clause 4 - Late Delivery Penalty: If delivery is later than the promised delivery date on the Purchase Order, Carrier shall credit Buyer 1.0% of freight charges per day of delay, up to a maximum of 10.0% of freight charges. The credit must appear as a deduction on the invoice.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E5"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-044"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-044"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "late delivery penalty credit",
+            "vendor_id": "V02"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 60.0
+  },
+  {
+    "invoice_id": "INV-045",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 178952.9,
+      "needs_human": false,
+      "summary": "Invoice INV-045 reviewed with no findings or concerns. Payable amount matches validator's corrected total.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-045",
+      "decision": "APPROVE",
+      "payable_amount": 178952.9,
+      "needs_human": false,
+      "summary": "Invoice INV-045 reviewed with no findings or concerns. Payable amount matches validator's corrected total.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-045",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0045",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 178952.9,
+      "corrected_total": 178952.9,
+      "payable_amount": 178952.9,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-045",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-045"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-045"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 57.5
+  },
+  {
+    "invoice_id": "INV-046",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 178280.3,
+      "needs_human": false,
+      "summary": "Invoice INV-046 has no findings or concerns and matches the validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-046",
+      "decision": "APPROVE",
+      "payable_amount": 178280.3,
+      "needs_human": false,
+      "summary": "Invoice INV-046 has no findings or concerns and matches the validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-046",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0046",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 178280.3,
+      "corrected_total": 178280.3,
+      "payable_amount": 178280.3,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-046",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-046"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-046"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 60.1
+  },
+  {
+    "invoice_id": "INV-047",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 134935.95,
+      "needs_human": false,
+      "summary": "The invoice has no findings or concerns and the validator decision is to approve with a payable amount of 134935.95.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-047",
+      "decision": "APPROVE",
+      "payable_amount": 134935.95,
+      "needs_human": false,
+      "summary": "The invoice has no findings or concerns and the validator decision is to approve with a payable amount of 134935.95.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-047",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0047",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 134935.95,
+      "corrected_total": 134935.95,
+      "payable_amount": 134935.95,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-047",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-047"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-047"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 55.7
+  },
+  {
+    "invoice_id": "INV-048",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 193826.8,
+      "needs_human": false,
+      "summary": "Invoice INV-048 meets all validation criteria with no findings or concerns, and all amounts match correctly.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-048",
+      "decision": "APPROVE",
+      "payable_amount": 193826.8,
+      "needs_human": false,
+      "summary": "Invoice INV-048 meets all validation criteria with no findings or concerns, and all amounts match correctly.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-048",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0048",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 193826.8,
+      "corrected_total": 193826.8,
+      "payable_amount": 193826.8,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-048",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-048"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-048"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 52.6
+  },
+  {
+    "invoice_id": "INV-049",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 249562.92,
+      "needs_human": false,
+      "summary": "The invoice meets all validation criteria with no findings or concerns. The payable amount matches the billed total as per the validator's review.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-049",
+      "decision": "APPROVE",
+      "payable_amount": 249562.92,
+      "needs_human": false,
+      "summary": "The invoice meets all validation criteria with no findings or concerns. The payable amount matches the billed total as per the validator's review.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-049",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0049",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 249562.92,
+      "corrected_total": 249562.92,
+      "payable_amount": 249562.92,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-049",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-049"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-049"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 50.1
+  },
+  {
+    "invoice_id": "INV-050",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 195515.67,
+      "needs_human": false,
+      "summary": "Invoice INV-050 is approved without any findings or concerns. The payable amount matches the validator's corrected total.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-050",
+      "decision": "APPROVE",
+      "payable_amount": 195515.67,
+      "needs_human": false,
+      "summary": "Invoice INV-050 is approved without any findings or concerns. The payable amount matches the validator's corrected total.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-050",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0050",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 195515.67,
+      "corrected_total": 195515.67,
+      "payable_amount": 195515.67,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-050",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-050"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-050"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 48.0
+  },
+  {
+    "invoice_id": "INV-051",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 79926.12,
+      "needs_human": false,
+      "summary": "The billed GST rate of 12.0% does not match the contract GST rate of 18%. An adjustment is required to align the payable amount with the contract terms.",
+      "adjustments": [
+        {
+          "code": "E3",
+          "explanation": "The invoice GST rate of 12.0% is incorrect; per contract, GST should be 18% on the taxable value (freight + fuel surcharge + detention - credits).",
+          "citation": "CT-V03-2026 Clause 6 (Taxes)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-051",
+      "decision": "ADJUST",
+      "payable_amount": 79926.12,
+      "needs_human": false,
+      "summary": "The billed GST rate of 12.0% does not match the contract GST rate of 18%. An adjustment is required to align the payable amount with the contract terms.",
+      "adjustments": [
+        {
+          "code": "E3",
+          "explanation": "The invoice GST rate of 12.0% is incorrect; per contract, GST should be 18% on the taxable value (freight + fuel surcharge + detention - credits).",
+          "citation": "CT-V03-2026 Clause 6 (Taxes)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-051",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0051",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E3",
+          "detail": "billed tax 8,128.08 is 12.0% of subtotal; contract GST is 18%"
+        }
+      ],
+      "billed_total": 75862.08,
+      "corrected_total": 79926.12,
+      "payable_amount": 79926.12,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-051",
+      "clause_checks": [
+        {
+          "code": "E3",
+          "citation": "CT-V03-2026 Clause 6 (Taxes)",
+          "clause_text": "[V03 | Kaveri Cargo Movers LLP | CT-V03-2026] Clause 6 - Taxes: GST is applicable at 18% on the taxable value (freight + fuel surcharge + detention - credits). Any other GST rate on an invoice is not accepted.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E3"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-051"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-051"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "GST taxes",
+            "vendor_id": "V03"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 57.3
+  },
+  {
+    "invoice_id": "INV-052",
+    "final": {
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "Invoice date is outside the PO validity period, leading to rejection. The finding is supported by the contract clause on invoicing and purchase orders.",
+      "adjustments": [
+        {
+          "code": "E8",
+          "explanation": "Invoice date 2026-09-24 is outside the Purchase Order validity period of 2026-09-04 to 2026-09-16, thus rejecting this invoice as per contract terms.",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-052",
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "Invoice date is outside the PO validity period, leading to rejection. The finding is supported by the contract clause on invoicing and purchase orders.",
+      "adjustments": [
+        {
+          "code": "E8",
+          "explanation": "Invoice date 2026-09-24 is outside the Purchase Order validity period of 2026-09-04 to 2026-09-16, thus rejecting this invoice as per contract terms.",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-052",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0052",
+      "engine_decision": "REJECT",
+      "findings": [
+        {
+          "code": "E8",
+          "detail": "invoice date 2026-09-24 outside PO validity 2026-09-04 to 2026-09-16"
+        }
+      ],
+      "billed_total": 275227.92,
+      "corrected_total": null,
+      "payable_amount": 0.0,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-052",
+      "clause_checks": [
+        {
+          "code": "E8",
+          "citation": "CT-V04-2026 Clause 7 (Invoicing And Purchase Orders)",
+          "clause_text": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 7 - Invoicing And Purchase Orders: Every invoice must reference a valid Purchase Order that is open and within its validity date. Quantity invoiced must not exceed quantity ordered or delivered. Invoices against closed or expired Purchase Orders will be rejected.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E8"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-052"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-052"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "purchase order closed expired invoicing",
+            "vendor_id": "V04"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 54.9
+  },
+  {
+    "invoice_id": "INV-053",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 56240.86,
+      "needs_human": false,
+      "summary": "The invoice has no findings or concerns and matches the validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-053",
+      "decision": "APPROVE",
+      "payable_amount": 56240.86,
+      "needs_human": false,
+      "summary": "The invoice has no findings or concerns and matches the validator's decision and payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-053",
+      "vendor_id": "V05",
+      "po_number": "PO-2026-0053",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 56240.86,
+      "corrected_total": 56240.86,
+      "payable_amount": 56240.86,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-053",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-053"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-053"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 52.1
+  },
+  {
+    "invoice_id": "INV-054",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 93857.2,
+      "needs_human": false,
+      "summary": "No findings or concerns were noted by the validator or contract auditor, supporting the approval decision.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-054",
+      "decision": "APPROVE",
+      "payable_amount": 93857.2,
+      "needs_human": false,
+      "summary": "No findings or concerns were noted by the validator or contract auditor, supporting the approval decision.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-054",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0054",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 93857.2,
+      "corrected_total": 93857.2,
+      "payable_amount": 93857.2,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-054",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-054"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-054"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 52.3
+  },
+  {
+    "invoice_id": "INV-055",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 124796.8,
+      "needs_human": false,
+      "summary": "The invoice meets all validation criteria with no findings or concerns. The payable amount matches the billed total and corrected total as per the validator.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-055",
+      "decision": "APPROVE",
+      "payable_amount": 124796.8,
+      "needs_human": false,
+      "summary": "The invoice meets all validation criteria with no findings or concerns. The payable amount matches the billed total and corrected total as per the validator.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-055",
+      "vendor_id": "V01",
+      "po_number": "PO-2026-0055",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 124796.8,
+      "corrected_total": 124796.8,
+      "payable_amount": 124796.8,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-055",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-055"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-055"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 53.7
+  },
+  {
+    "invoice_id": "INV-056",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 128119.68,
+      "needs_human": false,
+      "summary": "Invoice reviewed with no findings or concerns; decision is to approve full payable amount.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-056",
+      "decision": "APPROVE",
+      "payable_amount": 128119.68,
+      "needs_human": false,
+      "summary": "Invoice reviewed with no findings or concerns; decision is to approve full payable amount.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-056",
+      "vendor_id": "V02",
+      "po_number": "PO-2026-0056",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 128119.68,
+      "corrected_total": 128119.68,
+      "payable_amount": 128119.68,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-056",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-056"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-056"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 54.7
+  },
+  {
+    "invoice_id": "INV-057",
+    "final": {
+      "decision": "APPROVE",
+      "payable_amount": 854842.15,
+      "needs_human": false,
+      "summary": "Invoice meets all validation criteria with no findings or concerns.",
+      "adjustments": []
+    },
+    "raw": {
+      "invoice_id": "INV-057",
+      "decision": "APPROVE",
+      "payable_amount": 854842.15,
+      "needs_human": false,
+      "summary": "Invoice meets all validation criteria with no findings or concerns.",
+      "adjustments": []
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-057",
+      "vendor_id": "V03",
+      "po_number": "PO-2026-0057",
+      "engine_decision": "APPROVE",
+      "findings": [],
+      "billed_total": 854842.15,
+      "corrected_total": 854842.15,
+      "payable_amount": 854842.15,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-057",
+      "clause_checks": []
+    },
+    "engine_findings": [],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-057"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-057"
+          }
+        }
+      ],
+      "auditor": [],
+      "decision": []
+    },
+    "seconds": 56.6
+  },
+  {
+    "invoice_id": "INV-058",
+    "final": {
+      "decision": "ADJUST",
+      "payable_amount": 86109.32,
+      "needs_human": false,
+      "summary": "The billed rate exceeded the PO/contract rate and the finding is supported by the contract auditor. Adjustment is necessary to align the payable amount with the contract terms.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate for line 1 is higher than the contracted rate and must be adjusted to comply with the fixed rates stipulated in the contract.",
+          "citation": "CT-V04-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-058",
+      "decision": "ADJUST",
+      "payable_amount": 86109.32,
+      "needs_human": false,
+      "summary": "The billed rate exceeded the PO/contract rate and the finding is supported by the contract auditor. Adjustment is necessary to align the payable amount with the contract terms.",
+      "adjustments": [
+        {
+          "code": "E1",
+          "explanation": "The billed rate for line 1 is higher than the contracted rate and must be adjusted to comply with the fixed rates stipulated in the contract.",
+          "citation": "CT-V04-2026 Clause 2 (Rates)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-058",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0058",
+      "engine_decision": "ADJUST",
+      "findings": [
+        {
+          "code": "E1",
+          "detail": "line 1: billed rate 9,941.00, PO/contract rate 9,400.00"
+        }
+      ],
+      "billed_total": 90207.72,
+      "corrected_total": 86109.32,
+      "payable_amount": 86109.32,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-058",
+      "clause_checks": [
+        {
+          "code": "E1",
+          "citation": "CT-V04-2026 Clause 2 (Rates)",
+          "clause_text": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 2 - Rates: Freight is charged per trip at the rates in Schedule A. No other base rate applies. Rates are fixed for the term and exclude fuel surcharge, detention and GST.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E1"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-058"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-058"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "rates rate card",
+            "vendor_id": "V04"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 60.6
+  },
+  {
+    "invoice_id": "INV-059",
+    "final": {
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "The invoice INV-059 is rejected due to being a duplicate invoice under the same PO as previously invoiced. Clause 9 of CT-V04-2026 clearly prohibits payment of duplicate invoices.",
+      "adjustments": [
+        {
+          "code": "E4",
+          "explanation": "Invoice INV-059 is a duplicate invoice for PO-2026-0004, which was already invoiced under INV-004, therefore it is not payable.",
+          "citation": "CT-V04-2026 Clause 9 (Duplicate Invoices)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-059",
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "The invoice INV-059 is rejected due to being a duplicate invoice under the same PO as previously invoiced. Clause 9 of CT-V04-2026 clearly prohibits payment of duplicate invoices.",
+      "adjustments": [
+        {
+          "code": "E4",
+          "explanation": "Invoice INV-059 is a duplicate invoice for PO-2026-0004, which was already invoiced under INV-004, therefore it is not payable.",
+          "citation": "CT-V04-2026 Clause 9 (Duplicate Invoices)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-059",
+      "vendor_id": "V04",
+      "po_number": "PO-2026-0004",
+      "engine_decision": "REJECT",
+      "findings": [
+        {
+          "code": "E4",
+          "detail": "PO already invoiced on INV-004 (STC/2026-27/0001, total 631,643.38)"
+        }
+      ],
+      "billed_total": 631643.38,
+      "corrected_total": null,
+      "payable_amount": 0.0,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-059",
+      "clause_checks": [
+        {
+          "code": "E4",
+          "citation": "CT-V04-2026 Clause 9 (Duplicate Invoices)",
+          "clause_text": "[V04 | Sagar Transport Co | CT-V04-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E4"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-059"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-059"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "duplicate invoices",
+            "vendor_id": "V04"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 65.4
+  },
+  {
+    "invoice_id": "INV-060",
+    "final": {
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "Invoice INV-060 is rejected due to duplication with a previous invoice under the same PO. The duplicate invoice policy is supported by the contract clause.",
+      "adjustments": [
+        {
+          "code": "E4",
+          "explanation": "Invoice INV-060 is a duplicate of INV-018 for the same PO and thus is not payable as per contract terms.",
+          "citation": "CT-V06-2026 Clause 9 (Duplicate Invoices)"
+        }
+      ]
+    },
+    "raw": {
+      "invoice_id": "INV-060",
+      "decision": "REJECT",
+      "payable_amount": 0.0,
+      "needs_human": false,
+      "summary": "Invoice INV-060 is rejected due to duplication with a previous invoice under the same PO. The duplicate invoice policy is supported by the contract clause.",
+      "adjustments": [
+        {
+          "code": "E4",
+          "explanation": "Invoice INV-060 is a duplicate of INV-018 for the same PO and thus is not payable as per contract terms.",
+          "citation": "CT-V06-2026 Clause 9 (Duplicate Invoices)"
+        }
+      ]
+    },
+    "guard": {
+      "agreed": true,
+      "issues": []
+    },
+    "validator": {
+      "invoice_id": "INV-060",
+      "vendor_id": "V06",
+      "po_number": "PO-2026-0018",
+      "engine_decision": "REJECT",
+      "findings": [
+        {
+          "code": "E4",
+          "detail": "PO already invoiced on INV-018 (CLP/2026-27/0003, total 103,637.04)"
+        }
+      ],
+      "billed_total": 103637.04,
+      "corrected_total": null,
+      "payable_amount": 0.0,
+      "concerns": []
+    },
+    "auditor": {
+      "invoice_id": "INV-060",
+      "clause_checks": [
+        {
+          "code": "E4",
+          "citation": "CT-V06-2026 Clause 9 (Duplicate Invoices)",
+          "clause_text": "[V06 | Coromandel Logistics Pvt Ltd | CT-V06-2026] Clause 9 - Duplicate Invoices: A second invoice for services already invoiced under the same Purchase Order is a duplicate and is not payable, whatever its invoice number.",
+          "supports_finding": true
+        }
+      ]
+    },
+    "engine_findings": [
+      "E4"
+    ],
+    "traces": {
+      "validator": [
+        {
+          "tool": "get_invoice_facts",
+          "args": {
+            "invoice_id": "INV-060"
+          }
+        },
+        {
+          "tool": "run_audit",
+          "args": {
+            "invoice_id": "INV-060"
+          }
+        }
+      ],
+      "auditor": [
+        {
+          "tool": "search_contract_clauses",
+          "args": {
+            "query_text": "duplicate invoices",
+            "vendor_id": "V06"
+          }
+        }
+      ],
+      "decision": []
+    },
+    "seconds": 58.2
   }
 ]
