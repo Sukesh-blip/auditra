@@ -170,7 +170,7 @@
     "duplicate_of": null,
     "expected_decision": "ADJUST",
     "billed_total": 209302.5,
-    "correct_total": 197886.0,
+    "correct_total": 201691.5,
     "extraction_truth": {
       "invoice_number": "DRL/2026-27/0002",
       "invoice_date": "2026-10-09",
@@ -181,7 +181,9 @@
       "total_tax": 31927.5,
       "invoice_total": 209302.5,
       "line_count": 3
-    }
+    },
+    "correct_total_generator": 197886.0,
+    "correct_total_basis": "fuel surcharge payable up to contract cap (Clause 3)"
   },
   {
     "invoice_id": "INV-009",
@@ -216,7 +218,7 @@
     "duplicate_of": null,
     "expected_decision": "ADJUST",
     "billed_total": 258108.48,
-    "correct_total": 241976.7,
+    "correct_total": 248890.32,
     "extraction_truth": {
       "invoice_number": "STC/2026-27/0002",
       "invoice_date": "2026-10-30",
@@ -227,7 +229,9 @@
       "total_tax": 39372.48,
       "invoice_total": 258108.48,
       "line_count": 2
-    }
+    },
+    "correct_total_generator": 241976.7,
+    "correct_total_basis": "fuel surcharge payable up to contract cap (Clause 3)"
   },
   {
     "invoice_id": "INV-011",
@@ -438,7 +442,7 @@
     "duplicate_of": null,
     "expected_decision": "ADJUST",
     "billed_total": 108040.8,
-    "correct_total": 102093.6,
+    "correct_total": 105067.2,
     "extraction_truth": {
       "invoice_number": "DRL/2026-27/0004",
       "invoice_date": "2026-09-30",
@@ -449,7 +453,9 @@
       "total_tax": 16480.8,
       "invoice_total": 108040.8,
       "line_count": 2
-    }
+    },
+    "correct_total_generator": 102093.6,
+    "correct_total_basis": "fuel surcharge payable up to contract cap (Clause 3)"
   },
   {
     "invoice_id": "INV-021",
