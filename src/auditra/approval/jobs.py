@@ -1,0 +1,134 @@
+"""Background jobs: run the three agents on one invoice, then put the result through the approval gate."""
+import datetime as dt
+import os
+import pathlib
+import re
+import sys
+import threading
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+
+from src.auditra.approval import store
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+ID_RE = re.compile(r"^INV-\d{3,6}$")
+
+
+def _now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+class Pipeline:
+    """One Foundry session for the whole process: agents are created on first use and deleted on close."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._ready = False
+        self._cred = self._project = self._oai = None
+        self._created = []
+
+    def _open(self):
+        with self._lock:
+            if self._ready:
+                return
+            src = str(ROOT / "src")
+            if src not in sys.path:
+                sys.path.insert(0, src)
+            from dotenv import load_dotenv
+            load_dotenv(ROOT / ".env")
+            from azure.ai.projects import AIProjectClient
+            from azure.identity import DefaultAzureCredential
+            from auditra.agents.definitions import create_all
+
+            self._cred = DefaultAzureCredential()
+            self._project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=self._cred)
+            try:
+                self._created = create_all(self._project)
+                self._oai = self._project.get_openai_client()
+            except Exception:
+                self._close_clients()
+                raise
+            self._ready = True
+
+    def run(self, invoice_id):
+        self._open()
+        from auditra.agents.pipeline import process_invoice
+        return process_invoice(self._oai, invoice_id)
+
+    def _close_clients(self):
+        for c in (self._oai, self._project, self._cred):
+            try:
+                c and c.close()
+            except Exception:
+                pass
+        self._oai = self._project = self._cred = None
+
+    def close(self):
+        with self._lock:
+            if not self._ready:
+                return
+            from auditra.agents.definitions import delete_all
+            delete_all(self._project, self._created)
+            self._close_clients()
+            self._ready = False
+
+
+class Jobs:
+    def __init__(self, workers=2, pipeline=None):
+        self._pool = ThreadPoolExecutor(workers, thread_name_prefix="job")
+        self._pipe = pipeline or Pipeline()
+        self._jobs = {}
+        self._lock = threading.Lock()
+
+    def submit(self, invoice_id):
+        """Returns (job, is_new). An invoice already queued or running returns its existing job."""
+        if not ID_RE.match(invoice_id):
+            raise ValueError("invoice id must look like INV-001")
+        with self._lock:
+            for j in self._jobs.values():
+                if j["invoice_id"] == invoice_id and j["state"] in ("queued", "running"):
+                    return self._public(j), False
+            job = {"id": uuid.uuid4().hex[:12], "invoice_id": invoice_id, "state": "queued",
+                   "submitted_at": _now(), "started_at": None, "finished_at": None,
+                   "seconds": None, "approval_status": None, "error": None}
+            self._jobs[job["id"]] = job
+            out = self._public(job)
+        self._pool.submit(self._work, job["id"])
+        return out, True
+
+    def get(self, job_id):
+        with self._lock:
+            j = self._jobs.get(job_id)
+            return self._public(j) if j else None
+
+    def all(self):
+        with self._lock:
+            return [self._public(j) for j in self._jobs.values()]
+
+    @staticmethod
+    def _public(j):
+        return {k: v for k, v in j.items() if not k.startswith("_")}
+
+    def _set(self, job_id, **kw):
+        with self._lock:
+            self._jobs[job_id].update(kw)
+
+    def _work(self, job_id):
+        inv = self._jobs[job_id]["invoice_id"]
+        t0 = time.time()
+        self._set(job_id, state="running", started_at=_now())
+        try:
+            r = self._pipe.run(inv)
+            if "error" in r:
+                raise RuntimeError(r["error"])
+            a = store.register(r)
+            self._set(job_id, state="done", approval_status=a["status"])
+        except Exception as e:
+            self._set(job_id, state="failed", error=f"{type(e).__name__}: {str(e)[:300]}")
+        finally:
+            self._set(job_id, finished_at=_now(), seconds=round(time.time() - t0, 1))
+
+    def shutdown(self):
+        self._pool.shutdown(wait=True, cancel_futures=True)  # running jobs finish; queued ones are dropped
+        self._pipe.close()

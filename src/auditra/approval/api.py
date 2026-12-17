@@ -1,13 +1,24 @@
 """Approval gate HTTP API + review page. Run: uvicorn src.auditra.approval.api:app --port 8000"""
 import pathlib
+from contextlib import asynccontextmanager
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from src.auditra.approval import store
+from src.auditra.approval.jobs import Jobs
 
-app = FastAPI(title="Auditra approval gate")
+jobs = Jobs()
+
+
+@asynccontextmanager
+async def lifespan(app):
+    yield
+    jobs.shutdown()
+
+
+app = FastAPI(title="Auditra approval gate", lifespan=lifespan)
 UI = pathlib.Path(__file__).with_name("ui.html")
 
 
@@ -59,3 +70,27 @@ def ingest(result: dict = Body(...)):
     if "invoice_id" not in result:
         raise HTTPException(422, "result must contain invoice_id")
     return store.register(result)
+
+@app.post("/process/{invoice_id}", status_code=202)
+def process(invoice_id: str):
+    """Start the agent pipeline for one invoice. Returns a job to poll at /jobs/{id}."""
+    if store.get(invoice_id):
+        raise HTTPException(409, f"{invoice_id} is already in the approval queue")
+    try:
+        job, _ = jobs.submit(invoice_id)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    return job
+
+
+@app.get("/jobs")
+def list_jobs():
+    return jobs.all()
+
+
+@app.get("/jobs/{job_id}")
+def get_job(job_id: str):
+    j = jobs.get(job_id)
+    if not j:
+        raise HTTPException(404, "unknown job")
+    return j
