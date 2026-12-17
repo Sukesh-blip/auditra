@@ -23,6 +23,12 @@
   <thead><tr><th>Invoice</th><th>Status</th><th>Engine</th><th class="num">Payable</th><th>Why it is here</th><th></th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
+<h3>Process an invoice</h3>
+<p><input id="inv" placeholder="INV-050"> <button id="go">Run agents</button> <span id="msg"></span></p>
+<table>
+  <thead><tr><th>Job</th><th>Invoice</th><th>State</th><th class="num">Seconds</th><th>Result</th></tr></thead>
+  <tbody id="jobs"></tbody>
+</table>
 <h3>Audit trail</h3>
 <pre id="trail">Click "trail" on a row.</pre>
 <script>
@@ -84,6 +90,34 @@ async function trail(id) {
   $('trail').textContent = j.trail.map(t =>
     `${t.ts}  ${t.actor}  ${t.action}  ${t.from_status || '-'} -> ${t.to_status}  ${t.note || ''}`).join('\n');
 }
+const seen = {};
+async function jobs() {
+  const js = await api('/jobs');
+  const tb = $('jobs');
+  tb.replaceChildren();
+  let finished = false;
+  for (const j of js.slice().reverse()) {
+    const tr = el('tr');
+    tr.append(el('td', j.id), el('td', j.invoice_id), el('td', j.state),
+              el('td', j.seconds === null ? '' : String(j.seconds), 'num'),
+              el('td', j.error || j.approval_status || ''));
+    tb.append(tr);
+    if (seen[j.id] !== j.state && j.state === 'done') finished = true;
+    seen[j.id] = j.state;
+  }
+  if (finished) load();
+}
+$('go').onclick = async () => {
+  const id = $('inv').value.trim().toUpperCase();
+  $('msg').textContent = '';
+  try {
+    await api('/process/' + encodeURIComponent(id), {method: 'POST'});
+    $('inv').value = '';
+  } catch (e) { $('msg').textContent = e.message; }
+  jobs().catch(() => {});
+};
+setInterval(() => jobs().catch(() => {}), 4000);
 $('st').onchange = load;
 load();
+jobs();
 </script>

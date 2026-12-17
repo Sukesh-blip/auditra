@@ -241,9 +241,10 @@ def register(result, actor="system"):
             return False
         cur.execute(
             "INSERT INTO dbo.approvals (invoice_id,status,engine_decision,payable_amount,needs_human,"
-            "flags,summary,review_reason) VALUES (?,?,?,?,?,?,?,?)",
+            "flags,summary,review_reason,approved_amount) VALUES (?,?,?,?,?,?,?,?,?)",
             inv, c["status"], c["engine_decision"], c["payable_amount"], int(c["needs_human"]),
             json.dumps(c["codes"]), c["summary"], reason[:500],
+            c["payable_amount"] if c["status"] == AUTO else None,
         )
         _log(cur, inv, actor, "AUTO_APPROVE" if c["status"] == AUTO else "QUEUED",
              None, c["status"], reason[:1000],
@@ -268,13 +269,14 @@ def register_many(results, actor="system"):
             for inv, c in chunk:
                 reason = ("; ".join(c["reasons"]) or "clean approve, no flags")[:500]
                 ap += [inv, c["status"], c["engine_decision"], c["payable_amount"], int(c["needs_human"]),
-                       json.dumps(c["codes"]), c["summary"], reason]
+                       json.dumps(c["codes"]), c["summary"], reason,
+                       c["payable_amount"] if c["status"] == AUTO else None]
                 lg += [inv, actor, "AUTO_APPROVE" if c["status"] == AUTO else "QUEUED", None, c["status"], reason,
                        json.dumps({"engine_decision": c["engine_decision"],
                                    "payable_amount": c["payable_amount"], "codes": c["codes"]})]
             cur.execute(
                 "INSERT INTO dbo.approvals (invoice_id,status,engine_decision,payable_amount,needs_human,"
-                "flags,summary,review_reason) VALUES " + ",".join(["(?,?,?,?,?,?,?,?)"] * len(chunk)), ap)
+                "flags,summary,review_reason,approved_amount) VALUES " + ",".join(["(?,?,?,?,?,?,?,?,?)"] * len(chunk)), ap)
             cur.execute(
                 "INSERT INTO dbo.audit_log (invoice_id,actor,action,from_status,to_status,note,detail) VALUES "
                 + ",".join(["(?,?,?,?,?,?,?)"] * len(chunk)), lg)

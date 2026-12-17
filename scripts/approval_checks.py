@@ -44,6 +44,8 @@ check("one approvals row per invoice", len(rows) == total)
 check("auto-approved set equals clean-APPROVE set", auto == exp_auto)
 check("everything else is PENDING", all(r["status"] == "PENDING" for i, r in by.items() if i not in auto))
 check("no engine REJECT auto-approved", all(r["engine_decision"] != "REJECT" for i, r in by.items() if i in auto))
+check("auto-approved rows carry approved_amount = engine amount",
+      all(r["approved_amount"] == r["payable_amount"] for r in rows if r["status"] == "AUTO_APPROVED"))
 check("every invoice has an audit row",
       store.query("SELECT COUNT(DISTINCT invoice_id) AS n FROM dbo.audit_log")[0]["n"] == total)
 
