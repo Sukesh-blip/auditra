@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Auditra approvals</title>
+<style>
+  body{font:14px system-ui;margin:24px;max-width:1150px}
+  table{border-collapse:collapse;width:100%}
+  td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+  .num{text-align:right}
+  button{margin-right:4px}
+  pre{background:#f6f6f6;padding:8px;white-space:pre-wrap}
+</style>
+<h2>Auditra approval queue</h2>
+<p>
+  Reviewer: <input id="actor" placeholder="your name">
+  Status:
+  <select id="st">
+    <option>PENDING</option><option>APPROVED</option><option>REJECTED</option>
+    <option>AUTO_APPROVED</option><option value="">ALL</option>
+  </select>
+  <span id="stats"></span>
+</p>
+<table>
+  <thead><tr><th>Invoice</th><th>Status</th><th>Engine</th><th class="num">Payable</th><th>Why it is here</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<h3>Audit trail</h3>
+<pre id="trail">Click "trail" on a row.</pre>
+<script>
+const $ = id => document.getElementById(id);
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+async function api(path, opt) {
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+async function load() {
+  const j = await api('/approvals' + ($('st').value ? '?status=' + $('st').value : ''));
+  $('stats').textContent = JSON.stringify(j.stats);
+  const tb = $('rows');
+  tb.replaceChildren();
+  for (const r of j.items) {
+    const tr = el('tr');
+    tr.append(el('td', r.invoice_id), el('td', r.status), el('td', r.engine_decision),
+              el('td', r.payable_amount.toFixed(2), 'num'), el('td', r.review_reason || ''));
+    const td = el('td');
+    if (r.status === 'PENDING') {
+      for (const a of ['APPROVE', 'REJECT']) {
+        const b = el('button', a);
+        b.onclick = () => decide(r, a);
+        td.append(b);
+      }
+    }
+    const t = el('button', 'trail');
+    t.onclick = () => trail(r.invoice_id);
+    td.append(t);
+    tr.append(td);
+    tb.append(tr);
+  }
+}
+async function decide(r, action) {
+  const actor = $('actor').value.trim();
+  if (!actor) { alert('Enter your name first'); return; }
+  let note = null;
+  if (action === 'REJECT') {
+    note = prompt('Reason for rejecting ' + r.invoice_id + (r.engine_decision === 'REJECT' ? ' (optional)' : ' (required)'));
+    if (note === null) return;
+  }
+  try {
+    await api('/approvals/' + r.invoice_id + '/decision', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action, actor, note})
+    });
+  } catch (e) { alert(e.message); }
+  load();
+}
+async function trail(id) {
+  const j = await api('/approvals/' + id);
+  $('trail').textContent = j.trail.map(t =>
+    `${t.ts}  ${t.actor}  ${t.action}  ${t.from_status || '-'} -> ${t.to_status}  ${t.note || ''}`).join('\n');
+}
+$('st').onchange = load;
+load();
+</script>

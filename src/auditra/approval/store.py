@@ -2,6 +2,7 @@
 import datetime as dt
 import decimal
 import json
+import threading
 import time
 
 import pyodbc
@@ -159,7 +160,7 @@ def _acquire():
     return _CONN
 
 
-def _run(fn, attempts=3):
+def _run_unlocked(fn, attempts=3):
     """Run fn(cursor) in one transaction on the shared connection. Connection failures reconnect and retry."""
     global _LAST
     for n in range(1, attempts + 1):
@@ -180,6 +181,14 @@ def _run(fn, attempts=3):
             except Exception:
                 pass
             raise
+
+
+_LOCK = threading.RLock()
+
+
+def _run(fn, attempts=3):
+    with _LOCK:
+        return _run_unlocked(fn, attempts)
 
 
 def ensure_schema():
