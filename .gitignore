@@ -7,3 +7,4 @@ __pycache__/
 scripts/env.sh
 *.egg-info/
 data/extracted_raw/
+evals/pipeline_results_full.json

@@ -125,6 +125,8 @@ class Jobs:
             a = store.register(r)
             self._set(job_id, state="done", approval_status=a["status"])
         except Exception as e:
+            import traceback
+            traceback.print_exc()
             self._set(job_id, state="failed", error=f"{type(e).__name__}: {str(e)[:300]}")
         finally:
             self._set(job_id, finished_at=_now(), seconds=round(time.time() - t0, 1))
