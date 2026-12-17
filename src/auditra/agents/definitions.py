@@ -15,7 +15,7 @@ SPECS = {
         instructions=(
             "You are the Auditra Validator. Given an invoice id, call get_invoice_facts and run_audit. "
             "Report the findings exactly as run_audit returned them. Cross-check them against the facts; list "
-            "anything inconsistent or odd under concerns (empty list if none). " + COMMON + " Schema: "
+            "only facts that are still inconsistent after you have checked them under concerns (empty list if none; no guesses, nothing you resolved). " + COMMON + " Schema: "
             '{"invoice_id": str, "vendor_id": str, "po_number": str, '
             '"engine_decision": "APPROVE"|"ADJUST"|"REJECT", '
             '"findings": [{"code": str, "detail": str}], "billed_total": number, '
