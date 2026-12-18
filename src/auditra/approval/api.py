@@ -94,3 +94,9 @@ def get_job(job_id: str):
     if not j:
         raise HTTPException(404, "unknown job")
     return j
+
+
+from src.auditra.tracing.setup import init as _init_tracing, instrument as _instrument  # noqa: E402
+
+_init_tracing()
+_instrument(app)

@@ -9,7 +9,11 @@ import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
+from opentelemetry import trace
+
 from src.auditra.approval import store
+
+_tr = trace.get_tracer("auditra")
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 ID_RE = re.compile(r"^INV-\d{3,6}$")
@@ -121,6 +125,14 @@ class Jobs:
             self._jobs[job_id].update(kw)
 
     def _work(self, job_id):
+        with _tr.start_as_current_span("job.process") as sp:
+            sp.set_attribute("auditra.invoice_id", self._jobs[job_id]["invoice_id"])
+            self._work_inner(job_id)
+            sp.set_attribute("auditra.job_state", self._jobs[job_id]["state"])
+            if self._jobs[job_id].get("approval_status"):
+                sp.set_attribute("auditra.approval_status", self._jobs[job_id]["approval_status"])
+
+    def _work_inner(self, job_id):
         inv = self._jobs[job_id]["invoice_id"]
         t0 = time.time()
         self._set(job_id, state="running", started_at=_now())
@@ -129,10 +141,14 @@ class Jobs:
             if "error" in r:
                 raise RuntimeError(r["error"])
             try:
-                ig = self._intake(inv)
+                with _tr.start_as_current_span("intake.scan") as isp:
+                    ig = self._intake(inv)
+                    isp.set_attribute("auditra.intake_flagged", bool(ig.get("flagged")))
             except Exception as e:
                 ig = {"flagged": True, "reasons": [f"intake scan failed, fail closed: {type(e).__name__}"]}
-            a = store.register({**r, "intake_guard": ig})
+            with _tr.start_as_current_span("approval.register") as rsp:
+                a = store.register({**r, "intake_guard": ig})
+                rsp.set_attribute("auditra.approval_status", a["status"])
             self._set(job_id, state="done", approval_status=a["status"])
         except Exception as e:
             import traceback

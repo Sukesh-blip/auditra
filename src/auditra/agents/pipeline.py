@@ -1,6 +1,8 @@
 import json
 import re
 
+from opentelemetry import trace
+
 from auditra.agents.runtime import run_agent
 from auditra.tools.audit_engine import audit
 from auditra.tools.audit_tools import HANDLERS
@@ -42,20 +44,54 @@ def reconcile(d, engine, auditor):
     return {"agreed": not hard, "issues": issues}
 
 
+_tr = trace.get_tracer("auditra")
+
+
+def _traced(handlers):
+    def wrap(name, fn):
+        def run(*a, **k):
+            with _tr.start_as_current_span(f"tool.{name}") as sp:
+                for key in ("invoice_id", "vendor_id"):
+                    if key in k:
+                        sp.set_attribute(f"auditra.{key}", str(k[key]))
+                return fn(*a, **k)
+        return run
+    return {n: wrap(n, f) for n, f in handlers.items()}
+
+
+def _stage(label, oai, agent, payload, handlers, invoice_id):
+    with _tr.start_as_current_span(f"agent.{label}") as sp:
+        sp.set_attribute("auditra.invoice_id", invoice_id)
+        sp.set_attribute("auditra.agent", agent)
+        return call_json(oai, agent, payload, handlers)
+
+
 def process_invoice(oai, invoice_id):
-    engine = audit(invoice_id)
-    v, tv = call_json(oai, "auditra-validator", f"Validate invoice {invoice_id}.", HANDLERS)
-    a, ta = call_json(oai, "auditra-contract-auditor", json.dumps(v), HANDLERS)
-    d, td = call_json(oai, "auditra-decision", json.dumps({"validator": v, "contract_auditor": a}), {})
-    guard = reconcile(d, engine, a)
-    final = {
-        "decision": engine["decision"],
-        "payable_amount": engine["payable_amount"],
-        "needs_human": bool(d.get("needs_human")) or not guard["agreed"] or engine["needs_human"]
-                       or bool(guard["issues"]),
-        "summary": d.get("summary", ""),
-        "adjustments": d.get("adjustments", []),
-    }
-    return {"invoice_id": invoice_id, "final": final, "raw": d, "guard": guard,
-            "validator": v, "auditor": a, "engine_findings": [f["code"] for f in engine["findings"]],
-            "traces": {"validator": tv, "auditor": ta, "decision": td}}
+    with _tr.start_as_current_span("invoice.process") as root:
+        root.set_attribute("auditra.invoice_id", invoice_id)
+        with _tr.start_as_current_span("engine.audit") as sp:
+            engine = audit(invoice_id)
+            sp.set_attribute("auditra.engine_decision", engine["decision"])
+            sp.set_attribute("auditra.finding_codes", ",".join(f["code"] for f in engine["findings"]))
+        tools = _traced(HANDLERS)
+        v, tv = _stage("validator", oai, "auditra-validator", f"Validate invoice {invoice_id}.", tools, invoice_id)
+        a, ta = _stage("contract_auditor", oai, "auditra-contract-auditor", json.dumps(v), tools, invoice_id)
+        d, td = _stage("decision", oai, "auditra-decision",
+                       json.dumps({"validator": v, "contract_auditor": a}), {}, invoice_id)
+        with _tr.start_as_current_span("guard.reconcile") as sp:
+            guard = reconcile(d, engine, a)
+            sp.set_attribute("auditra.guard_agreed", guard["agreed"])
+            sp.set_attribute("auditra.guard_issue_count", len(guard["issues"]))
+        final = {
+            "decision": engine["decision"],
+            "payable_amount": engine["payable_amount"],
+            "needs_human": bool(d.get("needs_human")) or not guard["agreed"] or engine["needs_human"]
+                           or bool(guard["issues"]),
+            "summary": d.get("summary", ""),
+            "adjustments": d.get("adjustments", []),
+        }
+        root.set_attribute("auditra.final_decision", final["decision"])
+        root.set_attribute("auditra.needs_human", final["needs_human"])
+        return {"invoice_id": invoice_id, "final": final, "raw": d, "guard": guard,
+                "validator": v, "auditor": a, "engine_findings": [f["code"] for f in engine["findings"]],
+                "traces": {"validator": tv, "auditor": ta, "decision": td}}
