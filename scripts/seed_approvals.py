@@ -14,6 +14,11 @@ def seed(reset=False, path=ROOT / "evals" / "pipeline_results.json", skip=()):
     else:
         store.ensure_schema()
     results = [r for r in json.load(open(path, encoding="utf-8")) if r["invoice_id"] not in set(skip)]
+    gpath = ROOT / "evals" / "intake_guard.json"
+    if gpath.exists():
+        guard = json.load(open(gpath, encoding="utf-8"))
+        for r in results:
+            r["intake_guard"] = guard.get(r["invoice_id"])
     created = store.register_many(results)
     return len(results), created
 

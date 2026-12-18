@@ -47,6 +47,9 @@ def classify(result):
         reasons.append("final decision differs from engine")
     if _num(f.get("payable_amount")) != payable:
         reasons.append("final payable differs from engine")
+    ig = result.get("intake_guard") or {}
+    if ig.get("flagged"):
+        reasons.append("possible prompt injection: " + "; ".join(ig.get("reasons") or ["flagged"]))
 
     return {
         "status": AUTO if not reasons else PENDING,

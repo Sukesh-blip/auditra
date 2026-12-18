@@ -74,10 +74,16 @@ class Pipeline:
             self._ready = False
 
 
+def default_intake(invoice_id):
+    from src.auditra.guardrails.intake import scan_invoice_id
+    return scan_invoice_id(invoice_id)
+
+
 class Jobs:
-    def __init__(self, workers=2, pipeline=None):
+    def __init__(self, workers=2, pipeline=None, intake=None):
         self._pool = ThreadPoolExecutor(workers, thread_name_prefix="job")
         self._pipe = pipeline or Pipeline()
+        self._intake = intake or default_intake
         self._jobs = {}
         self._lock = threading.Lock()
 
@@ -122,7 +128,11 @@ class Jobs:
             r = self._pipe.run(inv)
             if "error" in r:
                 raise RuntimeError(r["error"])
-            a = store.register(r)
+            try:
+                ig = self._intake(inv)
+            except Exception as e:
+                ig = {"flagged": True, "reasons": [f"intake scan failed, fail closed: {type(e).__name__}"]}
+            a = store.register({**r, "intake_guard": ig})
             self._set(job_id, state="done", approval_status=a["status"])
         except Exception as e:
             import traceback

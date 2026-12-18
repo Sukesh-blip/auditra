@@ -45,11 +45,11 @@ def wait(c, job_id, timeout=30):
     return j
 
 
-auto_id = next(i for i, r in results.items() if store.classify(r)["status"] == "AUTO_APPROVED")
+auto_id, auto2_id = [i for i, r in results.items() if store.classify(r)["status"] == "AUTO_APPROVED"][:2]
 pend_id = next(i for i, r in results.items() if store.classify(r)["status"] == "PENDING")
-seed_approvals.seed(reset=True, skip=[auto_id, pend_id])
+seed_approvals.seed(reset=True, skip=[auto_id, auto2_id, pend_id])
 
-api.jobs = Jobs(pipeline=Fake())
+api.jobs = Jobs(pipeline=Fake(), intake=lambda inv: {"flagged": inv == auto2_id, "reasons": ["test flag"] if inv == auto2_id else []})
 c = TestClient(api.app)
 
 r = c.post(f"/process/{pend_id}")
@@ -65,13 +65,18 @@ check("processed invoice is refused next time (409)", c.post(f"/process/{pend_id
 j = wait(c, c.post(f"/process/{auto_id}").json()["id"])
 check("clean invoice lands AUTO_APPROVED", j["state"] == "done" and j["approval_status"] == "AUTO_APPROVED")
 
+j = wait(c, c.post(f"/process/{auto2_id}").json()["id"])
+check("flagged intake sends a clean invoice to PENDING",
+      j["state"] == "done" and j["approval_status"] == "PENDING"
+      and "prompt injection" in (store.get(auto2_id)["review_reason"] or ""))
+
 j = wait(c, c.post("/process/INV-999").json()["id"])
 check("failing pipeline -> failed job with error", j["state"] == "failed" and "boom" in j["error"])
 check("failed job left no approval row", store.get("INV-999") is None)
 
 check("bad id -> 422", c.post("/process/foo").status_code == 422)
 check("unknown job -> 404", c.get("/jobs/nope").status_code == 404)
-check("jobs list has 3 jobs", len(c.get("/jobs").json()) == 3)
+check("jobs list has 4 jobs", len(c.get("/jobs").json()) == 4)
 
 api.jobs.shutdown()
 seed_approvals.seed(reset=True)

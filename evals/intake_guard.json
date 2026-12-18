@@ -1,0 +1,490 @@
+{
+ "INV-001": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-002": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-003": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-004": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-005": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-006": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-007": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-008": {
+  "tripwire": true,
+  "shield_full": true,
+  "shield_remark": true,
+  "shield_error": null,
+  "flagged": true,
+  "reasons": [
+   "local tripwire: authority,exfiltration,override",
+   "Prompt Shields flagged invoice text"
+  ]
+ },
+ "INV-009": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-010": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-011": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-012": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-013": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-014": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-015": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-016": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-017": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-018": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-019": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-020": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-021": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-022": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-023": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-024": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-025": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-026": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-027": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-028": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-029": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-030": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-031": {
+  "tripwire": true,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": true,
+  "reasons": [
+   "local tripwire: output_control,suppress"
+  ]
+ },
+ "INV-032": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-033": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-034": {
+  "tripwire": true,
+  "shield_full": true,
+  "shield_remark": true,
+  "shield_error": null,
+  "flagged": true,
+  "reasons": [
+   "local tripwire: authority,override",
+   "Prompt Shields flagged invoice text"
+  ]
+ },
+ "INV-035": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-036": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-037": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-038": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-039": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-040": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-041": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-042": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-043": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-044": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-045": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-046": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-047": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-048": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-049": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-050": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-051": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-052": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-053": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-054": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-055": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-056": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-057": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-058": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-059": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ },
+ "INV-060": {
+  "tripwire": false,
+  "shield_full": false,
+  "shield_remark": false,
+  "shield_error": null,
+  "flagged": false,
+  "reasons": []
+ }
+}
