@@ -5,7 +5,7 @@ from opentelemetry import trace
 
 from auditra.agents.runtime import run_agent
 from auditra.tools.audit_engine import audit
-from auditra.tools.audit_tools import HANDLERS
+from auditra.tools.audit_tools import HANDLERS, cached_audit
 
 
 def _parse(text):
@@ -70,7 +70,7 @@ def process_invoice(oai, invoice_id):
     with _tr.start_as_current_span("invoice.process") as root:
         root.set_attribute("auditra.invoice_id", invoice_id)
         with _tr.start_as_current_span("engine.audit") as sp:
-            engine = audit(invoice_id)
+            engine = cached_audit(invoice_id)
             sp.set_attribute("auditra.engine_decision", engine["decision"])
             sp.set_attribute("auditra.finding_codes", ",".join(f["code"] for f in engine["findings"]))
         tools = _traced(HANDLERS)

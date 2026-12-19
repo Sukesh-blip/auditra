@@ -1,4 +1,5 @@
 """Background jobs: run the three agents on one invoice, then put the result through the approval gate."""
+import contextvars
 import datetime as dt
 import os
 import pathlib
@@ -88,6 +89,7 @@ class Jobs:
         self._pool = ThreadPoolExecutor(workers, thread_name_prefix="job")
         self._pipe = pipeline or Pipeline()
         self._intake = intake or default_intake
+        self._io = ThreadPoolExecutor(2, thread_name_prefix="intake")
         self._jobs = {}
         self._lock = threading.Lock()
 
@@ -132,18 +134,23 @@ class Jobs:
             if self._jobs[job_id].get("approval_status"):
                 sp.set_attribute("auditra.approval_status", self._jobs[job_id]["approval_status"])
 
+    def _scan(self, inv):
+        with _tr.start_as_current_span("intake.scan") as isp:
+            ig = self._intake(inv)
+            isp.set_attribute("auditra.intake_flagged", bool(ig.get("flagged")))
+            return ig
+
     def _work_inner(self, job_id):
         inv = self._jobs[job_id]["invoice_id"]
         t0 = time.time()
         self._set(job_id, state="running", started_at=_now())
         try:
+            ifut = self._io.submit(contextvars.copy_context().run, self._scan, inv)
             r = self._pipe.run(inv)
             if "error" in r:
                 raise RuntimeError(r["error"])
             try:
-                with _tr.start_as_current_span("intake.scan") as isp:
-                    ig = self._intake(inv)
-                    isp.set_attribute("auditra.intake_flagged", bool(ig.get("flagged")))
+                ig = ifut.result()
             except Exception as e:
                 ig = {"flagged": True, "reasons": [f"intake scan failed, fail closed: {type(e).__name__}"]}
             with _tr.start_as_current_span("approval.register") as rsp:
@@ -160,3 +167,4 @@ class Jobs:
     def shutdown(self):
         self._pool.shutdown(wait=True, cancel_futures=True)  # running jobs finish; queued ones are dropped
         self._pipe.close()
+        self._io.shutdown(wait=True)

@@ -1,5 +1,8 @@
 """Tools exposed to Foundry agents. Read-only. Never returns invoice ocr_text."""
+import copy
 import json
+import threading
+import time
 
 from auditra.grounding.retrieve import retrieve_clauses
 from auditra.tools.audit_engine import audit
@@ -29,9 +32,26 @@ def get_invoice_facts(invoice_id: str) -> dict:
     }
 
 
+_cache = {}
+_cache_lock = threading.Lock()
+
+
+def cached_audit(invoice_id, ttl=120):
+    """Engine result shared by the pipeline and the run_audit tool: one audit per invoice per run."""
+    now = time.time()
+    with _cache_lock:
+        hit = _cache.get(invoice_id)
+        if hit and now - hit[0] < ttl:
+            return copy.deepcopy(hit[1])
+    res = audit(invoice_id)
+    with _cache_lock:
+        _cache[invoice_id] = (now, res)
+    return copy.deepcopy(res)
+
+
 def run_audit(invoice_id: str) -> dict:
     try:
-        return audit(invoice_id)
+        return cached_audit(invoice_id)
     except KeyError:
         return {"error": f"unknown invoice {invoice_id}"}
 
