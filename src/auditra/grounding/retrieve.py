@@ -2,6 +2,7 @@ import os, pathlib
 from dotenv import load_dotenv
 from openai import OpenAI
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from azure.core.exceptions import HttpResponseError
 from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizedQuery
 
@@ -22,8 +23,19 @@ def _embed(text: str) -> list[float]:
     return r.data[0].embedding
 
 
+def _run(kwargs, fallback):
+    try:
+        return list(_search.search(**kwargs))
+    except HttpResponseError as e:
+        # Free semantic-ranker quota exhausted: fall back to plain hybrid search instead of failing the tool call.
+        if fallback and kwargs.get("query_type") == "semantic" and "semantic" in str(e).lower():
+            kwargs = {k: v for k, v in kwargs.items() if k not in ("query_type", "semantic_configuration_name")}
+            return list(_search.search(**kwargs))
+        raise
+
+
 def retrieve_clauses(query: str, vendor_id: str | None = None, k: int = 3,
-                     semantic: bool = True) -> list[dict]:
+                     semantic: bool = True, fallback: bool = True) -> list[dict]:
     """Hybrid (BM25 + vector) search, optional vendor filter, optional semantic rerank.
     Returns clauses with citation info."""
     kwargs = dict(
@@ -38,7 +50,7 @@ def retrieve_clauses(query: str, vendor_id: str | None = None, k: int = 3,
     if semantic:
         kwargs.update(query_type="semantic", semantic_configuration_name="sem-cfg")
     out = []
-    for r in _search.search(**kwargs):
+    for r in _run(kwargs, fallback):
         out.append({
             "id": r["id"],
             "vendor_id": r["vendor_id"],

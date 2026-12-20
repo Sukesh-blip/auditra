@@ -54,7 +54,7 @@ def run(use_filter, semantic):
         for vid, vname in vendors.items():
             for q in qs:
                 query = q if use_filter else f"{vname}: {q}"
-                res = rt.retrieve_clauses(query, vid if use_filter else None, k=3, semantic=semantic)
+                res = rt.retrieve_clauses(query, vid if use_filter else None, k=3, semantic=semantic, fallback=False)
                 ok = [r["vendor_id"] == vid and r["title"].startswith(EXPECTED[err]) for r in res]
                 n += 1; per_err[err][2] += 1
                 if ok and ok[0]: hit1 += 1; per_err[err][0] += 1
@@ -62,9 +62,13 @@ def run(use_filter, semantic):
                 else: misses.append((err, vid, q, [r["citation"] for r in res]))
     return n, hit1, hit3, per_err, misses
 
+NOSEM = "--no-semantic" in sys.argv
+SEMS = (False,) if NOSEM else (True, False)
+OUT = ROOT / "evals" / ("retrieval_results_nosemantic.json" if NOSEM else "retrieval_results.json")
+BEST = "filter=on semantic=off" if NOSEM else "filter=on semantic=on"
 results = {}
 for use_filter in (True, False):
-    for semantic in (True, False):
+    for semantic in SEMS:
         name = f"filter={'on' if use_filter else 'off'} semantic={'on' if semantic else 'off'}"
         n, h1, h3, per_err, misses = run(use_filter, semantic)
         results[name] = {"n": n, "hit@1": round(h1 / n, 3), "hit@3": round(h3 / n, 3),
@@ -72,11 +76,11 @@ for use_filter in (True, False):
                          "misses": misses[:10]}
         print(f"{name:32s} n={n} hit@1={h1/n:.1%} hit@3={h3/n:.1%}")
 
-(ROOT / "evals" / "retrieval_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
-best = results["filter=on semantic=on"]
-print("\nPer-error [hit@1, hit@3, n] for filter=on semantic=on:")
+OUT.write_text(json.dumps(results, indent=2), encoding="utf-8")
+best = results[BEST]
+print(f"\nPer-error [hit@1, hit@3, n] for {BEST}:")
 for k, v in best["per_error"].items():
     print(" ", k, v)
-print("\nSample misses (filter=on semantic=on):")
+print(f"\nSample misses ({BEST}):")
 for m in best["misses"][:5]:
     print(" ", m)

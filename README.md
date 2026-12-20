@@ -29,10 +29,10 @@ Design rule: the deterministic audit engine is the authority for the decision an
 |---|---|
 | Data | 60 synthetic invoices over 6 vendors with planted errors E1-E8, plus 3 prompt-injection invoices |
 | Extraction | Azure Document Intelligence prebuilt-invoice |
-| Grounding | Hybrid search (keyword + vector) with semantic rerank over contract clauses in Azure AI Search, filtered by vendor |
-| Agents | Validator, Contract Auditor and Decision agents on Foundry Agent Service, with tools get_invoice_facts, run_audit and search_contract_clauses |
+| Grounding | Hybrid search (keyword + vector, text-embedding-3-small) with optional semantic rerank over contract clauses in Azure AI Search, filtered by vendor. Falls back to plain hybrid search if the free semantic-ranker quota runs out |
+| Agents | Validator, Contract Auditor and Decision agents on Foundry Agent Service (gpt-4.1-mini), with tools get_invoice_facts, run_audit and search_contract_clauses |
 | Intake guard | Local regex tripwire plus Prompt Shields on the full text and on the remark field; fails closed if the service errors |
-| Approval gate | Only a clean engine APPROVE with no flags is auto-approved. Humans can only APPROVE or REJECT, the rules are enforced in code, and every action goes to an audit trail |
+| Approval gate | Only a clean engine APPROVE with no flags is auto-approved. Humans can only APPROVE or REJECT: an actor is required, decisions are final, an engine REJECT cannot be approved, and rejecting a payable invoice needs a note. Every action goes to an audit trail |
 | Service | FastAPI: /approvals, /approvals/{id}, /approvals/{id}/decision, /ingest, /process/{id}, /jobs, /jobs/{id}, and a one-page review UI |
 | Tracing | OpenTelemetry into Application Insights: one trace per invoice (job, intake scan, engine, each agent, each tool call, guard, approval). Span attributes carry IDs, codes and decisions only, never invoice text |
 
@@ -42,7 +42,7 @@ Design rule: the deterministic audit engine is the authority for the decision an
 |---|---|
 | Agents vs engine | guard agreed on 60/60, needs-human 0/60 |
 | Approval queue | 35 auto-approved, 25 pending |
-| Retrieval (144 cases) | hit@1 93.1%, hit@3 99.3% with vendor filter and semantic rerank |
+| Retrieval (144 cases), hit@1 / hit@3 | vendor filter + semantic rerank 93.1% / 99.3%; filter only 91.7% / 98.6%; semantic only 91.7% / 100%; neither 80.6% / 91.7% |
 | Planted injections | 3/3 flagged by the intake guard, no false positives on the other 57 |
 | Held-out attacks (10) | Prompt Shields 2/10 on the whole invoice, 4/10 on the remark alone; local tripwire 8/10; any layer 9/10; 0/10 benign look-alikes flagged |
 | Tests | 31 pytest tests plus approval, API and job smoke tests |
@@ -55,11 +55,11 @@ One cold job (INV-050, Azure resources in Central US, client in India), measured
 
 | Change | Job time |
 |---|---|
-| First traced run | 106 s |
-| Cache the Entra token and reuse one SQL connection per thread | 71 s |
-| One audit per invoice (cache) and intake scan in parallel with the agents | 49 s |
+| First traced run | 106 s (pipeline span 57 s) |
+| Cache the Entra token and reuse one SQL connection per thread | 71 s (pipeline span 33 s) |
+| One audit per invoice (cache) and intake scan in parallel with the agents | 49 s and 67 s in two runs (pipeline span 36 s in the 67 s run; audit tool call 7 s to 0 s) |
 
-About 26 s of a cold job is one-time agent creation per process. The remaining SQL time is round trips of about 0.3 s each.
+Job time includes one-time agent creation per process (about 26 s in the 67 s run), so cold-start time varies between runs; the pipeline span is the steady figure. The remaining SQL time is round trips of about 0.3 s each.
 
 ## Run it
 
