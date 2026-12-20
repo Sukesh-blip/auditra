@@ -66,7 +66,7 @@ Job time includes one-time agent creation per process (about 26 s in the 67 s ru
 
 ## CI
 
-GitHub Actions runs ruff, the 31 unit tests and an eval gate on every push. The gate checks the committed eval results (guard agreement, intake-guard flags, approval split, retrieval hit rates) and fails the build on a regression. It needs no Azure credentials, so the live evals in `evals/` and `scripts/` are run locally.
+GitHub Actions runs ruff, the 31 unit tests and an eval gate on every push, and builds the Docker image. The gate checks the committed eval results (guard agreement, intake-guard flags, approval split, retrieval hit rates) and fails the build on a regression. It needs no Azure credentials, so the live evals in `evals/` and `scripts/` are run locally.
 
 ## Run it
 
@@ -78,6 +78,8 @@ python scripts/seed_approvals.py --reset
 uvicorn src.auditra.approval.api:app --port 8000
 python scripts/trace_demo.py INV-050
 ```
+
+Docker: `docker build -t auditra .` builds the FastAPI service image, and CI builds it on every push. Running it against Azure needs a managed identity or service-principal environment variables, because auth is keyless through DefaultAzureCredential.
 
 Set `AUDITRA_TRACING=off` to disable telemetry. Checks: `approval_checks.py`, `api_smoke.py`, `jobs_smoke.py`. Evals: `retrieval_eval.py`, `engine_check.py`, `injection_eval.py`, `scan_intake.py`. `scripts/teardown.sh` removes every Azure resource.
 
