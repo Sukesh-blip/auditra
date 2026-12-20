@@ -4,7 +4,6 @@ import re
 from opentelemetry import trace
 
 from auditra.agents.runtime import run_agent
-from auditra.tools.audit_engine import audit
 from auditra.tools.audit_tools import HANDLERS, cached_audit
 
 

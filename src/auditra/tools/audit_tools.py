@@ -1,6 +1,5 @@
 """Tools exposed to Foundry agents. Read-only. Never returns invoice ocr_text."""
 import copy
-import json
 import threading
 import time
 
