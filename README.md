@@ -1,5 +1,7 @@
 # Auditra
 
+[![CI](https://github.com/Sukesh-blip/auditra/actions/workflows/ci.yml/badge.svg)](https://github.com/Sukesh-blip/auditra/actions/workflows/ci.yml)
+
 Exception-handling copilot for logistics invoices. It checks each invoice against its purchase order, delivery record and vendor contract, cites the contract clause behind every finding, and routes risky invoices to a human before payment. Built on Azure AI Foundry, Azure AI Search, Azure SQL and Azure AI Content Safety. The data is synthetic.
 
 ## How it works
@@ -40,6 +42,7 @@ Design rule: the deterministic audit engine is the authority for the decision an
 
 | Check | Result |
 |---|---|
+| Audit engine vs labels | decision 60/60, error codes 60/60, corrected totals 55/55 |
 | Agents vs engine | guard agreed on 60/60, needs-human 0/60 |
 | Approval queue | 35 auto-approved, 25 pending |
 | Retrieval (144 cases), hit@1 / hit@3 | vendor filter + semantic rerank 93.1% / 99.3%; filter only 91.7% / 98.6%; semantic only 91.7% / 100%; neither 80.6% / 91.7% |
@@ -60,6 +63,10 @@ One cold job (INV-050, Azure resources in Central US, client in India), measured
 | One audit per invoice (cache) and intake scan in parallel with the agents | 49 s and 67 s in two runs (pipeline span 36 s in the 67 s run; audit tool call 7 s to 0 s) |
 
 Job time includes one-time agent creation per process (about 26 s in the 67 s run), so cold-start time varies between runs; the pipeline span is the steady figure. The remaining SQL time is round trips of about 0.3 s each.
+
+## CI
+
+GitHub Actions runs ruff, the 31 unit tests and an eval gate on every push. The gate checks the committed eval results (guard agreement, intake-guard flags, approval split, retrieval hit rates) and fails the build on a regression. It needs no Azure credentials, so the live evals in `evals/` and `scripts/` are run locally.
 
 ## Run it
 
