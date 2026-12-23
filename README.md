@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Sukesh-blip/auditra/actions/workflows/ci.yml/badge.svg)](https://github.com/Sukesh-blip/auditra/actions/workflows/ci.yml)
 
+**Demo (90 s):** [Watch the walkthrough](https://youtu.be/SfGTvwIQYAI): live invoice run, approval gate, injection flags, App Insights trace, eval gate, green CI.
+
 Exception-handling copilot for logistics invoices. It checks each invoice against its purchase order, delivery record and vendor contract, cites the contract clause behind every finding, and routes risky invoices to a human before payment. Built on Azure AI Foundry, Azure AI Search, Azure SQL and Azure AI Content Safety. The data is synthetic.
 
 ## How it works
